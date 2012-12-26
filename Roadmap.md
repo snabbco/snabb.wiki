@@ -10,7 +10,7 @@ Switched ethernet connectivity between virtual machines and physical hosts. Comp
 
 Features:
 
-* Optimized Ethernet forwarding engine.
+* Ethernet switch forwarding engine.
 * Linux host support.
 * KVM hypervisor support.
 * Intel Ethernet controller support including [STT](http://www.reddit.com/r/snabb/comments/15f10h/draftdaviestt01_a_stateless_transport_tunneling/) acceleration.
