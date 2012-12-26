@@ -2,18 +2,18 @@
 
 ### Current Status
 
-The Snabb Switch project has not yet made its first release. This Roadmap describes the plans for the initial releases. This is a living document that will be updated in response to the actual needs of early users.
+The Snabb Switch project has not yet made its first release. This Roadmap describes the plans for the initial releases. This is a living document and will be updated in response to the actual needs of early users.
 
 ### Release 1: Hypervisor Switch
 
-Switched ethernet connectivity between virtual machines and physical hosts with one hypervisor, host operating system, and ethernet controller vendor.
+Switched ethernet connectivity between virtual machines and physical hosts. Compatible with Linux host, KVM hypervisor, Intel Ethernet controllers.
 
 Features:
 
 * Optimized Ethernet forwarding engine.
 * Linux host support.
 * KVM hypervisor support.
-* Intel Ethernet controller support with [STT](http://www.reddit.com/r/snabb/comments/15f10h/draftdaviestt01_a_stateless_transport_tunneling/) acceleration.
+* Intel Ethernet controller support including [STT](http://www.reddit.com/r/snabb/comments/15f10h/draftdaviestt01_a_stateless_transport_tunneling/) acceleration.
 * Operation and Maintenance (O&M) facilities.
 * Documentation: User manual, Developer manual, Performance report.
 
