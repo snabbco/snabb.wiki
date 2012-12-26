@@ -10,10 +10,10 @@ Switched ethernet connectivity between virtual machines and physical hosts with 
 
 Features:
 
-* High-speed Ethernet forwarding engine.
+* Optimized Ethernet forwarding engine.
 * Linux host support.
 * KVM hypervisor support.
-* Intel Ethernet controller support.
+* Intel Ethernet controller support with [STT](http://www.reddit.com/r/snabb/comments/15f10h/draftdaviestt01_a_stateless_transport_tunneling/) acceleration.
 * Operation and Maintenance (O&M) facilities.
 * Documentation: User manual, Developer manual, Performance report.
 
@@ -30,4 +30,3 @@ Features:
 * Integration with one or more Cloud networking stacks: libvirt, OpenStack, Eucalyptus, OpenNebula, ...
 
 Status: Planning.
-
