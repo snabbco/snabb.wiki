@@ -5,7 +5,7 @@ Snabb Switch is an open source [virtualized](http://en.wikipedia.org/wiki/Networ
 
 What makes Snabb Switch unique?
 
-- Standalone: Compiles to one small easy-to-deploy user-space executable.
+- Standalone: Compiles to one small easy-to-deploy executable file.
 - Simple: Source code that you can read and understand.
 - Fast: Built-in "Kernel Bypass" I/O towards hardware and virtual machine Ethernet ports.
 - Scriptable: Controlled by Lua ([LuaJIT](http://www.luajit.org/)) from top to bottom.
