@@ -7,7 +7,7 @@ What makes Snabb Switch unique?
 
 - Compact: Just one small easy-to-deploy executable file.
 - Simple: Source code that you can read and understand.
-- Fast: Built-in "Kernel Bypass" I/O towards hardware and virtual machine Ethernet ports.
+- Fast: Built-in "Kernel Bypass" I/O for both hardware and virtual machine Ethernet ports.
 - Scriptable: Controlled by Lua ([LuaJIT](http://www.luajit.org/)) from top to bottom.
 - Free and Open source: [Apache 2.0 licensed](http://www.apache.org/licenses/LICENSE-2.0.html).
 
