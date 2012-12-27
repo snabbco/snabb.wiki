@@ -11,7 +11,7 @@ What makes Snabb Switch unique?
 - Scriptable: Controlled by Lua ([LuaJIT](http://www.luajit.org/)) from top to bottom.
 - Free and Open source: [Apache 2.0 licensed](http://www.apache.org/licenses/LICENSE-2.0.html).
 
-Related projects with different characteristics include [VMware VDS](http://www.vmware.com/products/datacenter-virtualization/vsphere/distributed-switch.html), [Cisco 1000V](http://www.cisco.com/en/US/products/ps9902/index.html), [Nicira NVP](http://nicira.com/en/network-virtualization-platform), [Midokura MidoNet](http://www.midokura.com/midonet/), [Open vSwitch](http://www.openvswitch.org/), [Linux Bridge](http://www.linuxfoundation.org/collaborate/workgroups/networking/bridge), [LINC](https://github.com/FlowForwarding/LINC-Switch), and [VDE](http://vde.sourceforge.net). These projects are attempting to take over the _tremendous_ amount of networking that is now moving from hardware into software. This is an exciting time to be in networking!
+Related projects with different characteristics include [VMware VDS](http://www.vmware.com/products/datacenter-virtualization/vsphere/distributed-switch.html), [Cisco 1000V](http://www.cisco.com/en/US/products/ps9902/index.html), [Nicira NVP](http://nicira.com/en/network-virtualization-platform), [Midokura MidoNet](http://www.midokura.com/midonet/), [Open vSwitch](http://www.openvswitch.org/), [Linux Bridge](http://www.linuxfoundation.org/collaborate/workgroups/networking/bridge), [LINC](https://github.com/FlowForwarding/LINC-Switch), and [VDE](http://vde.sourceforge.net). These projects are each attempting to take over part of the _tremendous_ amount of networking that is now moving from hardware into software. This is an exciting time to be in networking!
 
 ### Status
 
