@@ -22,7 +22,7 @@ Snabb Switch is a new project and the first release is currently in development.
 
 ## Develop
 
-Snabb Switch is written in [LuaIJT](http://www.luajit.org/) and C. We are deliberately pushing the envelope on how much of a production networking stack can be written in a high-level programming language - without compromising on performance. Here's a taste:
+Snabb Switch is written in [LuaJIT](http://www.luajit.org/) and C. We are deliberately pushing the envelope on how much of a production networking stack can be written in a high-level programming language - without compromising on performance. Here's a taste:
 
 - [intel.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/intel.lua) is an Ethernet controller device driver written in LuaJIT.
 - [snabb.h](https://github.com/SnabbCo/snabbswitch/blob/master/src/snabb.h) and [snabb.c](https://github.com/SnabbCo/snabbswitch/blob/master/src/snabb.c) is the C code for binding to Linux.
@@ -41,7 +41,7 @@ You are welcome to post questions, suggestions, and relevant links to the Snabb 
 
 ## License
 
-Snabb Switch is free and Open source software licensed under the [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0.html). Contributors keep the copyright ownership of their own work.
+Snabb Switch is free and Open source software licensed under the [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0.html). Contributors keep ownership of their own work.
 
 ## Commercial support
 
