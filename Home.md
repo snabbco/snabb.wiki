@@ -1,23 +1,28 @@
 # Snabb Switch
 
 <a href="http://www.snabb.co"><img align="right" src="http://www.snabb.co/Tiger_snabb_256.png"/></a>
-Snabb Switch is an open source virtual Ethernet switch for cloud
-networks. The defining characteristics of Snabb Switch are:
+Snabb Switch is an open source [virtualized](http://en.wikipedia.org/wiki/Network_virtualization) Ethernet switch for software-defined cloud networks.
 
-- Compact: Compiles to one small self-contained executable.
-- Convenient: Runs in user-space on a standard hypervisor host.
-- Simple: Source code that's surprisingly short and understandable.
-- Fast: Built-in "Kernel Bypass" I/O towards virtual and physical network ports.
+What makes Snabb Switch unique?
 
-Snabb Switch is a new project that is under active development. The
-firmware is not yet ready for deployment, but you are welcome to get
-involved in the development.
+- Compact: Compiles to one small standalone user-space executable.
+- Simple: Source code that you can read and understand.
+- Fast: Built-in "Kernel Bypass" I/O towards hardware and virtual machine Ethernet ports.
+- Scriptable: Controlled by Lua ([LuaJIT](http://www.luajit.org/)) from top to bottom.
+- Free and Open source: [Apache 2.0 licensed](http://www.apache.org/licenses/LICENSE-2.0.html).
+
+Related projects with other characteristics include [VMware VDS](http://www.vmware.com/products/datacenter-virtualization/vsphere/distributed-switch.html), [Cisco 1000V](http://www.cisco.com/en/US/products/ps9902/index.html), [Nicira NVP](http://nicira.com/en/network-virtualization-platform[Midokura MidoNet](http://www.midokura.com/midonet/), [Open vSwitch](http://www.openvswitch.org/), [Linux Bridge](http://www.linuxfoundation.org/collaborate/workgroups/networking/bridge), [LINC](https://github.com/FlowForwarding/LINC-Switch), and [VDE](http://vde.sourceforge.net). These projects are attempting to take over the _tremendous_ amount of networking that has started moving from hardware into software. This is an exciting time to be in networking!
 
 ## Status
 
-The first version of Snabb Switch is currently in development. See 
+Snabb Switch is a new project and the first release is currently in development.
 
-## Support Snabb Switch
+- [Roadmap](Roadmap) describes the development plans for the foreseeable future.
+- [Milestones on Github](https://github.com/SnabbCo/snabbswitch/issues/milestones?direction=asc&page=1&sort=completeness) shows current progress towards the first release.
+
+## Develop
+
+
 
 Snabb Switch is an important project. Please support us!
 
