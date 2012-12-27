@@ -35,4 +35,4 @@ Connect VMs together into one logical (virtual) distributed network spanning mul
 
 ## Support
 
-Want to stimulate progress on Snabb Switch roadmap? Contact [Snabb](http://www.snabb.co/) to see how you can help.
+Do you want to stimulate progress on Snabb Switch roadmap? Contact [Snabb](http://www.snabb.co/) to see how you can help.
