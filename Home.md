@@ -5,7 +5,7 @@ Snabb Switch is an open source [virtualized](http://en.wikipedia.org/wiki/Networ
 
 What makes Snabb Switch unique?
 
-- Standalone: Compiles to one small user-space executable.
+- Standalone: Compiles to one small easy-to-deploy user-space executable.
 - Simple: Source code that you can read and understand.
 - Fast: Built-in "Kernel Bypass" I/O towards hardware and virtual machine Ethernet ports.
 - Scriptable: Controlled by Lua ([LuaJIT](http://www.luajit.org/)) from top to bottom.
@@ -36,8 +36,6 @@ You are warmly welcome to participate in the Snabb Switch community.
 
 - [snabb.reddit.com](http://snabb.reddit.com/) is the community Reddit for discussing links and ideas.
 - [Github Issues](https://github.com/SnabbCo/snabbswitch/issues) are for discussing code. If you have a question then [create an issue](https://github.com/SnabbCo/snabbswitch/issues?milestone=1&state=closed) and you will get an answer.
-
-You are welcome to post questions, suggestions, and relevant links to the Snabb Switch community Reddit [snabb.reddit.com](http://snabb.reddit.com/).
 
 ## License
 
