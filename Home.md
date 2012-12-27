@@ -36,7 +36,7 @@ You are welcome to post questions, suggestions, and relevant links to the Snabb 
 
 ## License
 
-Snabb Switch is open source software licensed under the [Apache 2.0](http://www.apache.org/licenses/LICENSE-2.0.html) license.
+Snabb Switch is free and Open source software licensed under the [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0.html). Contributors keep the copyright ownership of their own work.
 
 ## Commercial support
 
