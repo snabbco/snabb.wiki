@@ -28,7 +28,7 @@ Snabb Switch is written in [LuaJIT](http://www.luajit.org/) and C. We are delibe
 - [snabb.h](https://github.com/SnabbCo/snabbswitch/blob/master/src/snabb.h) and [snabb.c](https://github.com/SnabbCo/snabbswitch/blob/master/src/snabb.c) is the C code for binding to Linux.
 - [selftest.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/selftest.lua) initiates hardware self-test.
 
-Sound interesting? Great, join in the [Hacking](Hacking)!
+Sound interesting? Great, join in the [Hacking](/SnabbCo/snabbswitch/wiki/Hacking)!
 
 ## Community
 
