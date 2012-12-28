@@ -1,7 +1,7 @@
 # Snabb Switch
 
 <a href="http://www.snabb.co"><img align="right" src="http://www.snabb.co/Tiger_snabb_256.png"/></a>
-Snabb Switch is an open source [virtualized](http://en.wikipedia.org/wiki/Network_virtualization) Ethernet switch for software-defined cloud networks.
+Snabb Switch is an open source [virtualized](http://en.wikipedia.org/wiki/Network_virtualization) Ethernet switch for software-defined cloud networks. Snabb Switch runs on the Hypervisor host and provides an Ethernet network between all virtual and physical machines.
 
 What makes Snabb Switch unique?
 
