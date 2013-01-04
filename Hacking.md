@@ -24,33 +24,44 @@ Now you have a statically linked Snabb Switch binary called `src/snabbswitch`.
 
 ```console
 $ src/snabbswitch
-selftest
-Initializing controller..
-Waiting for linkup.............. ok
+selftest: memory
+OK
+selftest: pci
+Scanning PCI devices:
+pciaddr         vendor  device  iface   status
+0000:00:00.0    0x8086  0x1237  -       -
+0000:00:01.0    0x8086  0x7000  -       -
+0000:00:01.1    0x8086  0x7010  -       -
+0000:00:01.3    0x8086  0x7113  -       -
+0000:00:02.0    0x1013  0x00b8  -       -
+0000:00:03.0    0x10ec  0x8139  eth0    up
+0000:00:04.0    0x8086  0x10d3  eth1    down
+0000:00:05.0    0x1af4  0x1001  -       -
+Suitable devices: 
+  0000:00:04.0
+selftest: intel device 0000:00:04.0
+Unbinding PCI device 0000:00:04.0 (eth1) from the operating system driver.
+Waiting for linkup........... ok
 Statistics for PCI device 0000:00:04.0:
-             999,543 MPC        Missed Packets Count
-                 409 PRC127     Packets Received [65-127 Bytes] Count
-                 409 GPRC       Good Packets Received Count
-           1,000,000 GPTC       Good Packets Transmitted Count
-              27,812 GORCL      Good Octets Received Count
-          68,000,000 GOTCL      Good Octets Transmitted Count
+           1,456,010 MPC        Missed Packets Count
+             728,214 XONRXC     XON Received Count
+             728,214 XOFFRXC    XOFF Received Count
+          11,662,624 GPTC       Good Packets Transmitted Count
+         746,408,832 GOTCL      Good Octets Transmitted Count
                  409 RNBC       Receive No Buffers Count
-          68,000,000 TORL       Total Octets Received (Low)
-          68,000,000 TOTL       Total Octets Transmitted (Low)
-           1,000,000 TPR        Total Packets Received
-           1,000,000 TPT        Total Packets Transmitted
-           1,000,000 PTC127     Packets Transmitted [65-127 Bytes] Count
+          93,212,224 TORL       Total Octets Received (Low)
+         746,411,584 TOTL       Total Octets Transmitted (Low)
+           1,456,442 TPR        Total Packets Received
+          11,662,690 TPT        Total Packets Transmitted
+          11,662,694 PTC64      Packets Transmitted [64 Bytes] Count
 ```
 
 This will only work if you have taken care of these details:
 
-- You have an unused Intel 82574L Ethernet controller with PCI address `0000:00:04.0`.
-- You have unbound the default device driver from this ethernet device with the command: `echo 0000:00:04.0 > '/sys/bus/pci/devices/0000:00:04.0/subsystem/drivers/e1000e/unbind'`
+- You have an unused Intel 82574L in your machine. (Unused means "down" interface or no driver assigned.)
 - You have booted Linux with boot parameter `memmap=16M$0x10000000` to reserve memory for Snabb Switch.
 
-If your ethernet controller has a different PCI address (check with `lspci -v`) then you need to substitute that address in the commands above _and_ in [src/selftest.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/selftest.lua).
-
-If you are developing in a virtual machine then you can [pass-through the PCI device](http://www.linux-kvm.org/page/How_to_assign_devices_with_VT-d_in_KVM) from the host to the guest. Then it's the guest that needs the `memmap` boot parameter and the guest is where you need to run `lspci -v` to check the PCI address for Snabb Switch.
+If you are developing in a virtual machine then you can [pass-through the PCI device](http://www.linux-kvm.org/page/How_to_assign_devices_with_VT-d_in_KVM) from the host to the guest. Then it's the guest that needs the `memmap` boot parameter.
 
 Create an issue if you try this!
 
