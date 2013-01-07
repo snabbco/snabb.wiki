@@ -6,7 +6,7 @@ The Roadmap below describes plans for the first releases and future developments
 
 This is the planned feature set for the first Snabb Switch release: Switched ethernet connectivity between virtual machines and physical hosts. Compatible with Linux host, KVM hypervisor, Intel Ethernet controllers.
 
-* Ethernet switch forwarding engine with 10Gbps single-core performance.
+* Ethernet switch forwarding engine with 10Mpps (million packets per second) single-core performance.
 * Linux host support.
 * KVM hypervisor support.
 * Intel Ethernet controller support including [STT](http://www.reddit.com/r/snabb/comments/15f10h/draftdaviestt01_a_stateless_transport_tunneling/) acceleration.
