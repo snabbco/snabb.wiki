@@ -30,10 +30,6 @@ Hardware registers are made accessible by pointers within the Snabb Switch proce
 
 Snabb Switch starts off by supporting Intel network cards. Intel is a good choice because they work well, they are cheap and widely available, they are very well documented, and they are very compatible from one generation to the next e.g. 1Gbps to 10Gbps.
 
-The [Intel 82574L data sheet](http://ark.intel.com/products/32209/Intel-82574L-Gigabit-Ethernet-Controller) is the reference documentation describing all the registers and shared memory data structures for DMA. [intel.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/intel.lua) is the complete device driver in Snabb Switch.
+The [Intel 82574L data sheet](http://ark.intel.com/products/32209/Intel-82574L-Gigabit-Ethernet-Controller) is the reference documentation describing all the registers and shared memory data structures for DMA.
 
-
-
-The 
-
- OK, and you need to have reference information about the hardware itself which is described in the [Intel data sheet](http://ark.intel.com/products/32209/Intel-82574L-Gigabit-Ethernet-Controller).
+The complete Snabb Switch device driver is found in [intel.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/intel.lua) with a little glue from [pci.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/pci.lua).
