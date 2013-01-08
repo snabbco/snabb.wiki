@@ -1,6 +1,4 @@
-Snabb Switch has a built-in Ethernet device driver.
-
-Device driver programming has a reputation for being hard, but don't worry about that. The hardest part is usually integrating your new code into a large and complex operating system kernel, but thankfully we don't have to do that. Talking to hardware is comparatively easy, though frustrating at times when it doesn't do what you want and you have no way to insert print() statements into it :-)
+Snabb Switch has a built-in Ethernet device driver. Device driver programming has a reputation for being hard, but don't worry about that. The hardest part is usually integrating your new code into a large and complex operating system kernel and learning all of its special rules and restrictions. Thankfully we don't have to do that: our driver is entirely ordinary userspace LuaJIT code. Hardware can still be a bit tricky, especially when it doesn't do what you want and you can't insert print() statements into it, but then that is half the fun ;-)
 
 There are only two basic concepts that you need to understand the Snabb Switch Ethernet driver: Direct Memory Access (DMA) and Memory-Mapped I/O (MMIO). OK, and you need to have reference information about the hardware itself which is described in the [Intel data sheet](http://ark.intel.com/products/32209/Intel-82574L-Gigabit-Ethernet-Controller).
 
