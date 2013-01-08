@@ -1,0 +1,25 @@
+Snabb Switch has a built-in Ethernet device driver.
+
+Device driver programming has a reputation for being hard, but don't worry about that. The hardest part is usually integrating your new code into a large and complex operating system kernel, but thankfully we don't have to do that. Talking to hardware is comparatively easy.
+
+There are only two baisc concepts that you need to understand to write an Ethernet driver like the one in Snabb Switch: Direct Memory Access (DMA) and Memory-Mapped I/O (MMIO).
+
+### Direct Memory Access (DMA)
+
+Direct Memory Access means that the RAM in your computer can be accessed both by the CPU and by other hardware like your network card. That means that the same memory can be used directly by the NIC to store an incoming packet, by the CPU to process and make decisions, and by the NIC again to transmit an outgoing packet. Hardware and software often communicate with each other by writing information to shared memory areas for the other to see.
+
+Hardware only understands physical memory addresses. Thankfully every virtual memory address in the Snabb Switch process has a stable physical location so we can translate any pointer into a physical address for hardware to use by calling memory.map(mypointer).
+
+Snabb Switch uses the `mlockall()` system call to obtain a stable virtual-physical mapping, `/proc/self/pagemap` to translate virtual to physical addresses, and `mmap()` of `/dev/mem` to access raw physical memory for packet buffers (but we'll find a better way to do this last bit). See `map()` in [memory.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/memory.lua) and `phys_page()` in [snabb.c](https://github.com/SnabbCo/snabbswitch/blob/master/src/snabb.c) for details.
+
+### Memory-Mapped I/O (MMIO)
+
+Memory-Mapped I/O means that reads and writes at certain "register" memory addresses are really implemented as callbacks into hardware instead of normal RAM, even though software accesses them with ordinary memory pointers. This is the signaling mechanism that software uses to control hardware.
+
+Here are some examples of how hardware registers are used with Intel NICs:
+
+- Statistics registers can be read for a 32-bit count of various kinds of events: transmitted packets, receives packets, dropped packets, etc. Reading one of these registers returns the current 32-bit count and automatically resets the counter to 0.
+- Transmit and receive registers are used to communicate which parts of available memory are ready for DMA. The TDT (Transmit Descriptor Tail) register tells hardware how many transmit requests software has written into memory for DMA, and the TDH (Transmit Descriptor Head) register reports back to software how many of these requests have been processed.
+- The Device Control Register (CTRL) can be written with values to cause actions. For example, writing with bit #1 set (e.g. value 0x02) will cause the NIC to perform a full hardware reset.
+
+Hardware registers are made accessible by pointers within the Snabb Switch process by making an `mmap()` system call to a file in the Linux `/sys/bus/pci/devices` [sysfs filesystem](http://en.wikipedia.org/wiki/Sysfs). See `map_pci_memory()` in [pci.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/pci.lua) for the frontend and `map_pci_resource()` in [snabb.c](https://github.com/SnabbCo/snabbswitch/blob/master/src/snabb.c) for the backend.
