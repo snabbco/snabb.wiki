@@ -1,8 +1,8 @@
-Snabb Switch has a built-in Ethernet device driver. Device driver programming has a reputation for being hard, but don't worry about that. The hardest part is usually integrating your new code into a large and complex operating system kernel and learning all of its special rules and restrictions. Thankfully we don't have to do that: our driver is entirely ordinary userspace LuaJIT code. Hardware can still be a bit tricky, especially when it doesn't do what you want and you can't insert print() statements into it, but then that is half the fun ;-)
+Snabb Switch has a [built-in Ethernet device driver](http://blog.lukego.com/blog/2013/01/05/kernel-bypass-networking-in-snabb-switch/). Device driver programming has a reputation for being hard, but don't worry about that. The hardest part is usually integrating your new code into a large and complex operating system kernel and learning all of its special rules and restrictions. Thankfully we don't have to do that: our driver is entirely ordinary userspace LuaJIT code. Hardware can still be a bit tricky, especially when it doesn't do what you want and you can't insert print() statements into it, but then that is half the fun ;-)
 
-There are only two basic concepts that you need to understand the Snabb Switch Ethernet driver: Direct Memory Access (DMA) and Memory-Mapped I/O (MMIO). OK, and you need to have reference information about the hardware itself which is described in the [Intel data sheet](http://ark.intel.com/products/32209/Intel-82574L-Gigabit-Ethernet-Controller).
+There are only two basic concepts that you need to understand the Snabb Switch Ethernet driver: Direct Memory Access (DMA) and Memory-Mapped I/O (MMIO). Then you can understand the hardware itself and the device driver.
 
-### Direct Memory Access (DMA)
+## Direct Memory Access (DMA)
 
 Direct Memory Access means that the RAM in your computer can be accessed both by the CPU and by other hardware like your network card. That means that the same memory can be used directly by the NIC to store an incoming packet, by the CPU to process and make decisions, and by the NIC again to transmit an outgoing packet. Hardware and software often communicate with each other by writing information to shared memory areas for the other to see.
 
@@ -14,7 +14,7 @@ Snabb Switch uses the following mechanisms for DMA:
 * `/proc/self/pagemap` to translate virtual to physical addresses. See `map()` in [memory.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/memory.lua) and `phys_page()` in [snabb.c](https://github.com/SnabbCo/snabbswitch/blob/master/src/snabb.c) for details.
 * `mmap()` of `/dev/mem` to access raw physical memory for packet buffers (but we'll find a better way to do this soon).
 
-### Memory-Mapped I/O (MMIO)
+## Memory-Mapped I/O (MMIO)
 
 Memory-Mapped I/O means that reads and writes at certain "register" memory addresses are really implemented as callbacks into hardware instead of normal RAM, even though software accesses them with ordinary memory pointers. This is the signaling mechanism that software uses to control hardware.
 
@@ -25,3 +25,15 @@ Here are some examples of how hardware registers are used with Intel NICs:
 * The Device Control Register (CTRL) can be written with values to cause actions. For example, writing with bit #1 set (e.g. value 0x02) will cause the NIC to perform a full hardware reset.
 
 Hardware registers are made accessible by pointers within the Snabb Switch process by making an `mmap()` system call to a file in the Linux `/sys/bus/pci/devices` [sysfs filesystem](http://en.wikipedia.org/wiki/Sysfs). See `map_pci_memory()` in [pci.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/pci.lua) for the frontend and `map_pci_resource()` in [snabb.c](https://github.com/SnabbCo/snabbswitch/blob/master/src/snabb.c) for the backend.
+
+## The hardware and device driver
+
+Snabb Switch starts off by supporting Intel network cards. Intel is a good choice because they work well, they are cheap and widely available, they are very well documented, and they are very compatible from one generation to the next e.g. 1Gbps to 10Gbps.
+
+The [Intel 82574L data sheet](http://ark.intel.com/products/32209/Intel-82574L-Gigabit-Ethernet-Controller) is the reference documentation describing all the registers and shared memory data structures for DMA. [intel.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/intel.lua) is the complete device driver in Snabb Switch.
+
+
+
+The 
+
+ OK, and you need to have reference information about the hardware itself which is described in the [Intel data sheet](http://ark.intel.com/products/32209/Intel-82574L-Gigabit-Ethernet-Controller).
