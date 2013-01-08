@@ -4,7 +4,7 @@ There are only two basic concepts that you need to understand the Snabb Switch E
 
 ## Direct Memory Access (DMA)
 
-Direct Memory Access means that the RAM in your computer can be accessed both by the CPU and by other hardware like your network card. That means that the same memory can be used directly by the NIC to store an incoming packet, by the CPU to process and make decisions, and by the NIC again to transmit an outgoing packet. Hardware and software often communicate with each other by writing information to shared memory areas for the other to see.
+[Direct Memory Access](http://en.wikipedia.org/wiki/Direct_memory_access) means that the RAM in your computer can be accessed both by the CPU and by other hardware like your network card. That means that the same memory can be used directly by the NIC to store an incoming packet, by the CPU to process and make decisions, and by the NIC again to transmit an outgoing packet. Hardware and software often communicate with each other by writing information to shared memory areas for the other to see.
 
 Hardware only understands physical memory addresses. Thankfully every virtual memory address in the Snabb Switch process has a stable physical location so we can translate any pointer into a physical address for hardware to use by calling memory.map(mypointer).
 
@@ -16,7 +16,7 @@ Snabb Switch uses the following mechanisms for DMA:
 
 ## Memory-Mapped I/O (MMIO)
 
-Memory-Mapped I/O means that reads and writes at certain "register" memory addresses are really implemented as callbacks into hardware instead of normal RAM, even though software accesses them with ordinary memory pointers. This is the signaling mechanism that software uses to control hardware.
+[Memory-Mapped I/O](http://en.wikipedia.org/wiki/Memory-mapped_I/O) means that reads and writes at certain "register" memory addresses are really implemented as callbacks into hardware instead of normal RAM, even though software accesses them with ordinary memory pointers. This is the signaling mechanism that software uses to control hardware.
 
 Here are some examples of how hardware registers are used with Intel NICs:
 
