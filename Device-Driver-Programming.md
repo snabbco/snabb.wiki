@@ -20,7 +20,7 @@ Snabb Switch uses the following mechanisms for DMA:
 
 Here are some examples of how hardware registers are used with Intel NICs:
 
-* Statistics registers can be read for a 32-bit count of various kinds of events: transmitted packets, receives packets, dropped packets, etc. Reading one of these registers returns the current 32-bit count and automatically resets the counter to 0.
+* Statistics registers can be read for a 32-bit count of various kinds of events: transmitted packets, received packets, dropped packets, etc. Reading one of these registers returns the current 32-bit count and automatically resets the count to 0.
 * Transmit and receive registers are used to communicate which parts of available memory are ready for DMA. The TDT (Transmit Descriptor Tail) register tells hardware how many transmit requests software has written into memory for DMA, and the TDH (Transmit Descriptor Head) register reports back to software how many of these requests have been processed.
 * The Device Control Register (CTRL) can be written with values to cause actions. For example, writing with bit #1 set (e.g. value 0x02) will cause the NIC to perform a full hardware reset.
 
