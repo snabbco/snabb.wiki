@@ -22,7 +22,7 @@ Here are some examples of how hardware registers are used with Intel NICs:
 
 * Statistics registers can be read for a 32-bit count of various kinds of events: transmitted packets, received packets, dropped packets, etc. Reading one of these registers returns the current 32-bit count and automatically resets the count to 0.
 * Transmit and receive registers are used to communicate which parts of available memory are ready for DMA. The TDT (Transmit Descriptor Tail) register tells hardware how many transmit requests software has written into memory for DMA, and the TDH (Transmit Descriptor Head) register reports back to software how many of these requests have been processed.
-* The Device Control Register (CTRL) can be written with values to cause actions. For example, writing with bit #1 set (e.g. value 0x02) will cause the NIC to perform a full hardware reset.
+* The Device Control Register (CTRL) can be written with values to cause actions. For example, writing with bit #27 set (e.g. value 0x8000000) will cause the NIC to perform a full hardware reset.
 
 Hardware registers are made accessible by pointers within the Snabb Switch process by making an `mmap()` system call to a file in the Linux `/sys/bus/pci/devices` [sysfs filesystem](http://en.wikipedia.org/wiki/Sysfs). See `map_pci_memory()` in [pci.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/pci.lua) for the frontend and `map_pci_resource()` in [snabb.c](https://github.com/SnabbCo/snabbswitch/blob/master/src/snabb.c) for the backend.
 
