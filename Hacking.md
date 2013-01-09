@@ -23,7 +23,7 @@ Now you have a statically linked Snabb Switch binary called `src/snabbswitch`.
 ### Run
 
 ```console
-$ src/snabbswitch
+$ sudo src/snabbswitch
 selftest: memory
 OK
 selftest: pci
@@ -59,7 +59,7 @@ Statistics for PCI device 0000:00:04.0:
 This will only work if you have taken care of these details:
 
 - You have an unused Intel 82574L in your machine. (Unused means "down" interface or no driver assigned.)
-- You have booted Linux with boot parameter `memmap=16M$0x10000000` to reserve memory for Snabb Switch.
+- You have booted Linux with boot parameter `memmap=16M$0x10000000` to reserve memory for Snabb Switch. Note: In your Grub config you need to quote or escape that `$` sign, for example `\$`.
 
 If you are developing in a virtual machine then you can [pass-through the PCI device](http://www.linux-kvm.org/page/How_to_assign_devices_with_VT-d_in_KVM) from the host to the guest. Then it's the guest that needs the `memmap` boot parameter.
 
