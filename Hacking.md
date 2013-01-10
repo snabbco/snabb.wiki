@@ -21,6 +21,7 @@ Now you have a statically linked Snabb Switch binary called `src/snabbswitch`.
 ### Run
 
 ```console
+$ sudo src/snabbswitch
 selftest: memory
 Kernel HugeTLB pages (/proc/sys/vm/nr_hugepages): 0
   Allocating a 2MB HugeTLB: Got 2MB at 0x1fc00000
