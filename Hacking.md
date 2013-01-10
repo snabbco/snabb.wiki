@@ -1,7 +1,5 @@
 # Hacking Snabb Switch
 
-The first step towards creating a clean and easy hacking setup is to document the actual existing hacking setup. Having said that...
-
 ### Download
 
 ```console
@@ -23,9 +21,16 @@ Now you have a statically linked Snabb Switch binary called `src/snabbswitch`.
 ### Run
 
 ```console
-$ sudo src/snabbswitch
 selftest: memory
-OK
+Kernel HugeTLB pages (/proc/sys/vm/nr_hugepages): 0
+  Allocating a 2MB HugeTLB: Got 2MB at 0x1fc00000
+  Allocating a 2MB HugeTLB: Got 2MB at 0x36000000
+  Allocating a 2MB HugeTLB: Got 2MB at 0x35c00000
+  Allocating a 2MB HugeTLB: Got 2MB at 0x27800000
+Kernel HugeTLB pages (/proc/sys/vm/nr_hugepages): 4
+HugeTLB page allocation OK.
+Virtual->Physical mapping test...
+Virtual->Physical mapping OK.
 selftest: pci
 Scanning PCI devices:
 pciaddr         vendor  device  iface   status
@@ -35,33 +40,41 @@ pciaddr         vendor  device  iface   status
 0000:00:01.3    0x8086  0x7113  -       -
 0000:00:02.0    0x1013  0x00b8  -       -
 0000:00:03.0    0x10ec  0x8139  eth0    up
-0000:00:04.0    0x8086  0x10d3  eth1    down
+0000:00:04.0    0x8086  0x10d3  -       -
 0000:00:05.0    0x1af4  0x1001  -       -
 Suitable devices: 
   0000:00:04.0
 selftest: intel device 0000:00:04.0
-Unbinding PCI device 0000:00:04.0 (eth1) from the operating system driver.
-Waiting for linkup........... ok
+NIC transmit test
+intel selftest: pciaddr=0000:00:04.0 secs=1
+Waiting for linkup............ ok
+Generating traffic for 1 second(s)...
 Statistics for PCI device 0000:00:04.0:
-           1,456,010 MPC        Missed Packets Count
-             728,214 XONRXC     XON Received Count
-             728,214 XOFFRXC    XOFF Received Count
-          11,662,624 GPTC       Good Packets Transmitted Count
-         746,408,832 GOTCL      Good Octets Transmitted Count
-                 409 RNBC       Receive No Buffers Count
-          93,212,224 TORL       Total Octets Received (Low)
-         746,411,584 TOTL       Total Octets Transmitted (Low)
-           1,456,442 TPR        Total Packets Received
-          11,662,690 TPT        Total Packets Transmitted
-          11,662,694 PTC64      Packets Transmitted [64 Bytes] Count
+           1,204,197 GPTC       Good Packets Transmitted Count
+          77,069,440 GOTCL      Good Octets Transmitted Count
+          77,072,704 TOTL       Total Octets Transmitted (Low)
+           1,204,272 TPT        Total Packets Transmitted
+           1,204,276 PTC64      Packets Transmitted [64 Bytes] Count
+NIC transmit+receive loopback test
+intel selftest: pciaddr=0000:00:04.0 secs=1 receive=true loopback=true
+Waiting for linkup.............. ok
+Generating traffic for 1 second(s)...
+Statistics for PCI device 0000:00:04.0:
+             239,166 MPC        Missed Packets Count
+             809,801 PRC64      Packets Received [64 Bytes] Count
+             810,051 GPRC       Good Packets Received Count
+           1,053,699 GPTC       Good Packets Transmitted Count
+          52,095,808 GORCL      Good Octets Received Count
+          67,437,504 GOTCL      Good Octets Transmitted Count
+                  36 RNBC       Receive No Buffers Count
+          67,439,296 TORL       Total Octets Received (Low)
+          67,439,616 TOTL       Total Octets Transmitted (Low)
+           1,053,750 TPR        Total Packets Received
+           1,053,753 TPT        Total Packets Transmitted
+           1,053,755 PTC64      Packets Transmitted [64 Bytes] Count
 ```
 
-This will only work if you have taken care of these details:
-
-- You have an unused Intel 82574L in your machine. (Unused means "down" interface or no driver assigned.)
-- You have booted Linux with boot parameter `memmap=16M$0x10000000` to reserve memory for Snabb Switch. Note: In your Grub config you need to quote or escape that `$` sign, for example `\$`.
-
-If you are developing in a virtual machine then you can [pass-through the PCI device](http://www.linux-kvm.org/page/How_to_assign_devices_with_VT-d_in_KVM) from the host to the guest. Then it's the guest that needs the `memmap` boot parameter.
+This is what you see if you have an unused Intel 82574L NIC in your machine at least. Otherwise the switch should scan the PCI and report that no usable network cards are available.
 
 Create an issue if you try this!
 
