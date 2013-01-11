@@ -3,7 +3,7 @@
 ### Download
 
 ```console
-$ git clone --recursive git@github.com:SnabbCo/snabbswitch.git
+$ git clone --recursive https://github.com/SnabbCo/snabbswitch.git
 ```
 
 This downloads the Snabb Switch source code plus its dependencies ([deps/](https://github.com/SnabbCo/snabbswitch/tree/master/deps)) as Git submodules.
