@@ -75,11 +75,19 @@ Statistics for PCI device 0000:00:04.0:
            1,053,755 PTC64      Packets Transmitted [64 Bytes] Count
 ```
 
-This is what you see if you have an unused Intel 82574L NIC in your machine at least. Otherwise the switch should scan the PCI and report that no usable network cards are available.
+This is what you see if you have an unused Intel 82574L NIC in your machine at least. Otherwise the switch should scan the PCI and report that no usable network cards are available. 
 
 Create an issue if you try this!
 
 ## Troubleshooting
+
+### Returning the NIC back to the OS
+
+The selftest code will unbind NIC interfaces from the OS and doesn't rebind them. That means you won't see them in `ifconfig` or `ip link` anymore, for example. If you want to give a device back to the kernel driver, then do this (with the right PCI address, of course):
+
+```
+$ echo '0000:00:04.0' > /sys/bus/pci/drivers/e1000e/bind
+```
 
 ### Getting compatible hardware
 
