@@ -37,6 +37,7 @@ You are warmly invited to participate in the Snabb Switch community.
 
 - [snabb.reddit.com](http://snabb.reddit.com/) is the community Reddit for discussing links and ideas.
 - [Github Issues](https://github.com/SnabbCo/snabbswitch/issues) are for discussing code. If you have a question then [create an issue](https://github.com/SnabbCo/snabbswitch/issues?milestone=1&state=closed) and you will get an answer.
+- [Luke Gorrie's blog](http://blog.lukego.com/) is focused on Snabb Switch development.
 
 ## License
 
