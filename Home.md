@@ -8,7 +8,7 @@ What makes Snabb Switch unique?
 - Compact: Just one small easy-to-deploy executable file.
 - Simple: Source code that you can read and understand.
 - Fast: Integrated "Kernel Bypass" ethernet I/O for both hardware and virtual machines.
-- Batteries included: Complete virtual network without demanding a separate orchestration system.
+- Batteries included: Complete virtual network even without a separate orchestration system.
 - Scriptable: Controlled by Lua all the way down into the data plane.
 - Free and Open source: [Apache 2.0 licensed](http://www.apache.org/licenses/LICENSE-2.0.html).
 
