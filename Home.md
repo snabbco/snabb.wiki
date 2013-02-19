@@ -36,7 +36,7 @@ Sound interesting? Great, join in the [Hacking](/SnabbCo/snabbswitch/wiki/Hackin
 
 You are warmly invited to participate in the Snabb Switch community.
 
-- [snabb-devel mailing list](https://groups.google.com/forum/?fromgroups=#!forum/snabb-devel) on Google Groups for general technical discussions.
+- [snabb-devel mailing list](https://groups.google.com/d/forum/snabb-devel) on Google Groups for general technical discussions.
 - [snabb.reddit.com](http://snabb.reddit.com/) is the community Reddit for sharing and collecting links.
 - [Github Issues](https://github.com/SnabbCo/snabbswitch/issues) are for discussing code. If you have a question then [create an issue](https://github.com/SnabbCo/snabbswitch/issues?milestone=1&state=closed) and you will get an answer.
 - [Luke Gorrie's blog](http://blog.lukego.com/) is focused on Snabb Switch development.
