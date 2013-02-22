@@ -41,6 +41,7 @@ You are warmly invited to participate in the Snabb Switch community.
 - [snabb-devel mailing list](https://groups.google.com/d/forum/snabb-devel) on Google Groups for general technical discussions.
 - [snabb.reddit.com](http://snabb.reddit.com/) is the community Reddit for sharing and collecting links.
 - [Github Issues](https://github.com/SnabbCo/snabbswitch/issues) are for discussing code. If you have a question then [create an issue](https://github.com/SnabbCo/snabbswitch/issues?milestone=1&state=closed) and you will get an answer.
+- [Lightning introduction to Snabb Switch in 8 minutes](https://cast.switch.ch/vod/channels/2i5k459xe3) video from the Swiss OpenStack UserGroup.
 - [Luke Gorrie's blog](http://blog.lukego.com/) is focused on Snabb Switch development.
 
 ## License
