@@ -14,6 +14,8 @@ What makes Snabb Switch unique?
 
 Related projects with different characteristics include [VMware VDS](http://www.vmware.com/products/datacenter-virtualization/vsphere/distributed-switch.html), [Cisco 1000V](http://www.cisco.com/en/US/products/ps9902/index.html), [Nicira NVP](http://nicira.com/en/network-virtualization-platform), [Midokura MidoNet](http://www.midokura.com/midonet/), [Open vSwitch](http://www.openvswitch.org/), [Linux Bridge](http://www.linuxfoundation.org/collaborate/workgroups/networking/bridge), [LINC](https://github.com/FlowForwarding/LINC-Switch), [VALE](http://info.iet.unipi.it/~luigi/vale/), and [VDE](http://vde.sourceforge.net). These projects are each attempting to take over part of the _tremendous_ amount of networking that is now moving from hardware into software. This is an exciting time to be in networking!
 
+**New: [Lightning introduction to Snabb Switch in 8 minutes](https://cast.switch.ch/vod/channels/2i5k459xe3)** video from the Swiss OpenStack UserGroup. (Scroll down a bit to find the talk.)
+
 ## Status
 
 Snabb Switch is a new project and the first release is currently in development.
