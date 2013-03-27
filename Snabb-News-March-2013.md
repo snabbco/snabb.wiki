@@ -54,7 +54,7 @@ On the way! Server with 20 x 10GbE ports that everybody interested will be welco
 
 ## SWITCH OpenStack
 
-Our friends at SWITCH are generously letting us run software on their OpenStack cluster as a Proof-of-Concept. This has worked well for developing 10G support. They are running some real user workloads there right now so it's not entirely a Snabb Switch playground :-). Likely that in the near future we can look at OpenStack Quantum together with them.
+Our great friends at [SWITCH](http://www.switch.ch/) are generously letting us run software on their OpenStack cluster as a Proof-of-Concept. This has worked well for developing 10G support. They are running some real user workloads there right now so it's not entirely a Snabb Switch playground :-). Likely that in the near future we can look at OpenStack Quantum together with them.
 
 # Code status update
 
