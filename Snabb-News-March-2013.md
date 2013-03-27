@@ -1,10 +1,10 @@
 Dear friends!
 
-Snabb News is a monthly summary of the project.
+Snabb News is a monthly summary of the project in classic "Luke braindump" format.
 
-I've previously written these privately to a few friends but now we are well beyond the point where I should share them with everybody. So here we begin on snabb-devel :-)
+I have previously written these privately to a few friends but now we are well beyond the point where I should share them with everybody. So here we begin on Github.
 
-Feedback on the mailing list is always welcome!
+Feedback on the [snabb-devel](https://groups.google.com/d/forum/snabb-devel) mailing list is always welcome! You can send mail to [snabb-devel@googlegroups.com](mailto:snabb-devel@googlegroups.com) without being a subscriber. You can also subscribe by sending a mail to [snabb-devel+subscribe@googlegroups.com](mailto:snabb-devel+subscribe@googlegroups.com).
 
 # Snabb Switch Project: Recap!
 
@@ -61,7 +61,7 @@ The `snabbswitch` executable currently runs a software/hardware self-test and th
 Currently we support these Ethernet I/O interfaces:
 
 * Intel 82599 10G NIC - common on PCI cards
-* Intel 82571  1G NIC - common on PCI cards
+* Intel 82571  1G NIC - common on PCI cards (thanks Pete!)
 * Intel 82574L 1G NIC - common on motherboards
 * Linux/KVM vhost_net - interface from Snabb Switch to host kernel
 
