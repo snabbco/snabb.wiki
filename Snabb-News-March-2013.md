@@ -18,6 +18,10 @@ There is one company active in the area right now which is my own Snabb GmbH her
 
 I have been in contact with a lot of interesting people in interesting companies. I will start steering these discussions towards the mailing list :-)
 
+# Spotlight: 200Gbps Snabb Lab coming
+
+We are awaiting delivery of a 3U Supermicro server with 20 x 10GbE Ethernet ports! This will be shared by all Snabb Switch hackers on the internet as a reference hardware platform. Thanks to [Silicom](http://www.silicom-usa.com/) for supporting our work with a discount on network cards. See the [mailing list discussion](https://groups.google.com/forum/?fromgroups=#!topic/snabb-devel/vUd2DZZ-ctw) for more details.
+
 # Application areas
 
 ## Network Virtualization: Goal
