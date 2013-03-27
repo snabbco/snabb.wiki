@@ -20,7 +20,7 @@ I have been in contact with a lot of interesting people in interesting companies
 
 # Application areas
 
-## Network Virtualization: Current goal
+## Network Virtualization: Goal
 
 Network virtualization is foremost in my mind. That is, solving networking for projects like OpenStack. Hypervisors are going to pick up heaps of new networking functionality over the coming years. I've love for us to be a part of the action -- for example as an OpenStack Quantum backend and open-source alternative to products like Nicira NVP. I warmly welcome all efforts to help bring us in this direction, including wild braindump discussions!
 
