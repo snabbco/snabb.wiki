@@ -16,11 +16,13 @@ Commercial applications are going to be important so that people can work with S
 
 There is one company active in the area right now which is my own Snabb GmbH here in Switzerland. This is a "small fish" service company -- me selling networking software consulting and using the proceeds to work on Snabb Switch. I look forward to counting more companies in the Snabb Switch industry :-)
 
-I have been in contact with a lot of interesting people in interesting companies. I will start steering these discussions towards the mailing list :-)
+I have been in contact with a lot of interesting people in interesting companies. I will start steering these discussions onto the snabb-devel mailing list.
 
 # Spotlight: 200Gbps Snabb Lab coming
 
-We are awaiting delivery of a 3U Supermicro server with 20 x 10GbE Ethernet ports! This will be shared by all Snabb Switch hackers on the internet as a reference hardware platform. Thanks to [Silicom](http://www.silicom-usa.com/) for supporting our work with a discount on network cards. See the [mailing list discussion](https://groups.google.com/forum/?fromgroups=#!topic/snabb-devel/vUd2DZZ-ctw) for more details.
+We are awaiting delivery of a 3U Supermicro server with 20 x 10GbE Ethernet ports! This will be shared by all Snabb Switch hackers on the internet as a reference hardware platform. See the [mailing list discussion](https://groups.google.com/forum/?fromgroups=#!topic/snabb-devel/vUd2DZZ-ctw) for more details.
+
+Heartfelt thanks to [Silicom](http://www.silicom-usa.com/) for supporting our work with a discount on their [network cards](http://www.silicom-usa.com/Networking_Adapters/PE210G2SPi9A-Dual_Port_Fiber_10_Gigabit_Ethernet_PCI_Express_Server_Adapter_Intel_based_49).
 
 # Application areas
 
