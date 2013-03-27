@@ -38,17 +38,25 @@ More crazy ideas welcome, always :-)
 
 # Lab & Deployment
 
-1G Lab: arbon.snabb.co and bern.snabb.co and Hetzner.de servers with Intel 82574L NICs for development. Everybody is welcome to use them. Just shoot me a note and I'll create an account for you.
+## 1G Lab
 
-Performance Lab: On the way! Server with 20 x 10GbE ports that everybody interested will be welcome to hack Snabb Switch on. Likely to become a reference hardware platform for development purposes.
+arbon.snabb.co and bern.snabb.co and Hetzner.de servers with Intel 82574L NICs for development. Everybody is welcome to use them. Just shoot me a note and I'll create an account for you.
 
-SWITCH OpenStack: Our friends at SWITCH are generously letting us run software on their OpenStack cluster as a Proof-of-Concept. This has worked well for developing 10G support. They are running some real user workloads there right now so it's not entirely a Snabb Switch playground :-). Likely that in the near future we can look at OpenStack Quantum together with them.
+## Performance Lab
+
+On the way! Server with 20 x 10GbE ports that everybody interested will be welcome to hack Snabb Switch on. Likely to become a reference hardware platform for development purposes.
+
+## SWITCH OpenStack
+
+Our friends at SWITCH are generously letting us run software on their OpenStack cluster as a Proof-of-Concept. This has worked well for developing 10G support. They are running some real user workloads there right now so it's not entirely a Snabb Switch playground :-). Likely that in the near future we can look at OpenStack Quantum together with them.
 
 # Code status update
 
 ## Technical features
 
 The `snabbswitch` executable currently runs a software/hardware self-test and then terminates. I know, this is not very exciting yet!
+
+### Ethernet I/O
 
 Currently we support these Ethernet I/O interfaces:
 
@@ -57,15 +65,28 @@ Currently we support these Ethernet I/O interfaces:
 * Intel 82574L 1G NIC - common on motherboards
 * Linux/KVM vhost_net - interface from Snabb Switch to host kernel
 
+and we conspicuously lack these will-be-valuable interfaces:
+
+* Direct virtio_net connection to KVM guests.
+* Direct connection to Xen guests.
+
+### I/O API
+
 The I/O API is undergoing some change. Support for multiple TX/RX queues should be added and then all backends should be updated to have the same I/O and share common selftest code etc.
+
+### Forwarding engine
 
 Forwarding engine: prototyped only. We should merge Rahul's example onto the mainline and use that as the basis for evolving a production one.
 
-Performance work: Experiments ahead when we have the new server! I myself want to know absolute max TX and TX+RX that we can do (a) with a single Xeon core and (b) with the whole machine. Going to take some interating and advanced hardware profiling :-)
+### Performance work
+
+Experiments ahead when we have the new server! I myself want to know absolute max TX and TX+RX that we can do (a) with a single Xeon core and (b) with the whole machine. Going to take some interating and advanced hardware profiling :-)
 
 ## Code budget
 
-Forgive me, I'm a Forth hacker at heart. I love the effect that resource constraints have on programs. Here is the technical budget that I have in my mind:
+Forgive me, I'm a Forth hacker at heart. I love the effect that resource constraints have on programs.
+
+Here is the technical budget that I have in my mind:
 
 ```
 Object                                  Used         Limit    Utilization
