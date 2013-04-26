@@ -20,6 +20,7 @@ Related projects with different characteristics include [VMware VDS](http://www.
 
 Snabb Switch is a new project and the first release is currently in development.
 
+- [[Snabb News March 2013]]
 - [Roadmap](/SnabbCo/snabbswitch/wiki/Roadmap) describes the development plans for the foreseeable future.
 - [Milestones on Github](/SnabbCo/snabbswitch/issues/milestones?direction=asc&page=1&sort=completeness) shows current progress towards the first release.
 
