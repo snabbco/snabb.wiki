@@ -21,7 +21,7 @@ which will first wait until any other snabbswitch process finishes. (If you thin
 Hetzner EX6 servers. Scheduled to be decommissioned.
 
 ### chur.snabb.co
-
+[<img src="http://snabb.co/misc/chur.jpg" align="right">](http://snabb.co/misc/chur-large.jpg)
 Performance testing server. Supermicro, dual Xeon-E5, 20 x 10GbE (Intel 82599ES).
 
 To create your own account:
