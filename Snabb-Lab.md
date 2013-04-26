@@ -1,6 +1,6 @@
 Servers devoted to the Snabb Switch project and usable by all known developers.
 
-Want to be a known developer? Sure! Just edit [authorized_keys](https://github.com/SnabbCo/snabbswitch/blob/master/authorized_keys) and send a pull request. We will be delighted to welcome you!
+Want to be a known developer? Sure! Just edit [authorized_keys](https://github.com/SnabbCo/snabbswitch/blob/master/authorized_keys) and send a pull request. No fuss.
 
 ## Guidelines
 
