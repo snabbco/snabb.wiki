@@ -45,9 +45,11 @@ them included in the normal LuaJIT distribution.
 
 ## Code Budget
 
+Code budget is being gradually eaten up, but we do still have comfortable headroom.
+
     Object                 Used         Limit    Utilization   Delta utilization
     Source code size       3,095        10,000   31%           +4%
-    Object code            644K         1024K    62%           +4%
+    Object code            644K         1024K    64%           +6%
     Compile time           0.49s        1.0s     49%           +31%
       incl. LuaJIT + libs  30s          60s      50%           +14%
 
