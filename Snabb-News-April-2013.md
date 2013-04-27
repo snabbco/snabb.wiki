@@ -1,10 +1,10 @@
 Dear friends!
 
-Snabb News is a monthly summary of activity in the Snabb Switch project.
+April has seen our new 200Gbps development server come online, progress on technical features, and new people getting involved in the project.
 
-# Features & development
+## Features & development
 
-## Stateless Tunneling Protocol (STT)
+### Stateless Tunneling Protocol (STT)
 
 Rahul's implementation of Nicira's Stateless Tunneling Protocol (STT)
 is able to send and receive in selftest mode now! This is a tunneling
@@ -13,7 +13,7 @@ automatic hardware-offloaded segmentation according to MTU.
 
 The next step will be to setup an inter-machine tunnel.
 
-## Snabb Switch: The Book
+### Snabb Switch: The Book
 
 `make book` now produces [`snabbswitch.pdf`](http://www.kazmier.com/~kaz/snabbswitch.pdf): a typeset copy of the
 Snabb Switch source code. This is one small step towards making it
@@ -22,7 +22,17 @@ to finish. Much editing and iteration is needed.
 
 Pete has done a beautiful job of typesetting the PDF.
 
-## New Profiler
+### New hacking opportunities
+
+Looking for something meaty to hack? These ideas are written up with Github issues:
+
+* [Issue #55](https://github.com/SnabbCo/snabbswitch/issues/55): FUSE to emulate Linux kernel networking features
+* [Issue #56](https://github.com/SnabbCo/snabbswitch/issues/56): port.lua selftest all of chur's ports simultaneously
+* [Issue #57](https://github.com/SnabbCo/snabbswitch/issues/57): OpenStack Quantum backend
+
+More information [on snabb-devel](https://groups.google.com/forum/?fromgroups=#!topic/snabb-devel/xF3EwCTM6lA).
+
+### New Profiler
 
 Mike Pall sent us two experimental LuaJIT profilers: tprof, written in
 Lua, and vmprof, written in C. They are both built into Snabb Switch
@@ -46,21 +56,17 @@ Notes:
 * Compile time is now measured on chur.snabb.co.
 * STT implementation is not yet merged to mainline and so not yet counted.
 
-# Community & connections
+## Community & connections
 
 Simon Leinen from SWITCH became the fourth person to commit code to
-Snabb Switch. Justin Cormack of
+Snabb Switch (go Simon!). Justin Cormack of
 [ljsyscall](http://www.myriabit.com/ljsyscall/) fame has become active
 on the mailing list. Leen Besselink has been [describing](https://groups.google.com/forum/?fromgroups=#!topic/snabb-devel/EKYrglN-AYs) how other
 current networking projects in the world work.
 
-# OpenStack
+## Lab and Deployment
 
-OpenStack Quantum is coming closer on the radar. Luke has been reading a lot of the code 
-
-# Lab and Deployment
-
-## `chur.snabb.co`
+### `chur.snabb.co`
 
 The new performance lab server is online now. Hostname: chur.snabb.co.
 This has 20 x 10GbE ports and all interested developers get a root
@@ -68,7 +74,7 @@ account for Snabb Switch development.
 
 The new [Snabb Lab](https://github.com/SnabbCo/snabbswitch/wiki/Snabb-Lab) wiki page has full details.
 
-## Server survey
+### Overview of all hardware
 
 chur.snabb.co can be the center of development action for a while.
 
