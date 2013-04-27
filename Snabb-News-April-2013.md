@@ -2,6 +2,8 @@ Dear friends!
 
 April has seen our new 200Gbps development server come online, progress on technical features, and new people getting involved in the project.
 
+Collected highlights follow.
+
 ## Features & development
 
 ### Stateless Tunneling Protocol (STT)
