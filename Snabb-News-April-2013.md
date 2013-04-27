@@ -8,7 +8,7 @@ Collected highlights follow.
 
 ### Stateless Tunneling Protocol (STT)
 
-Rahul's implementation of Nicira's Stateless Tunneling Protocol (STT)
+Rahul's implementation of Nicira's [Stateless Tunneling Protocol (STT)](http://tools.ietf.org/html/draft-davie-stt-01)
 is able to send and receive in selftest mode now! This is a tunneling
 protocol that allows us to send 64KB ethernet packets with
 automatic hardware-offloaded segmentation according to MTU.
