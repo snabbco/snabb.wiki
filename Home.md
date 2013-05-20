@@ -3,7 +3,7 @@
 <a href="http://www.snabb.co"><img align="right" src="http://www.snabb.co/Tiger_snabb_256.png"/></a>
 Snabb Switch is a modern user-space Ethernet networking stack:
 
-* Small: 10 KLOC of LuaJIT source for a 1MB stand-alone executable.
+* Small: 10 KLOC of code for a 1MB stand-alone executable.
 * Efficient: [Kernel-bypass Ethernet device drivers](https://github.com/SnabbCo/snabbswitch/blob/master/src/intel10g.lua) plus [Linux/KVM vhost networking](http://blog.vmsplice.net/2011/09/qemu-internals-vhost-architecture.html).
 * Extensible: Imagine redesigning Cisco IOS in the style of Emacs.
 
