@@ -29,7 +29,7 @@ See [[Hacking]] for more details.
 
 ## Status
 
-We are hacking like crazy. I/O is mostly already there and switching mostly is not. Jump in an help!
+We are hacking like crazy. I/O is mostly already there and switching mostly is not. Jump in and help!
 
 ## Community
 
