@@ -1,38 +1,47 @@
-Snabb Switch is a new project has not yet made its first release.
+## Braindump: The anatomy of a Cloud Switch
 
-The Roadmap below describes plans for the first releases and future developments. This is a living document that will be updated in response to the actual needs of early users.
+### Hardware ethernet
+- Intel 10G [working]. For production deployments.
+- Intel 1G [working]. For hackers' home labs.
 
-### Hypervisor Switch: [Now in development](https://github.com/SnabbCo/snabbswitch/issues/milestones?direction=asc&page=1&sort=completeness)
+### Linux kernel interface
+- virtio ring support [working]
+- /dev/vhost-net tuntap acceleration [working]
+- /dev/vhost-net raw socket acceleration [not done]
+- Extensions: indirect descriptors and offload support [not done]
 
-This is the planned feature set for the first Snabb Switch release: Switched ethernet connectivity between virtual machines and physical hosts. Compatible with Linux host, KVM hypervisor, Intel Ethernet controllers.
+### KVM interface [slow progress]
+- Option A:
+    - FUSE-based [not done]. Create /dev/net/tun and /dev/vhost-net replacements in snabbswitch.
+- Option B:
+    - Hack QEMU [not done]. Add support to speak "vhost" towards a userspace process instead of the kernel.
 
-* Ethernet switch forwarding engine with 10 million packets per second (100 nanoseconds per packet) single-core performance.
-* Linux host support.
-* KVM hypervisor support.
-* Intel Ethernet controller support including [STT](http://www.reddit.com/r/snabb/comments/15f10h/draftdaviestt01_a_stateless_transport_tunneling/) acceleration.
-* Operation and Maintenance (O&M) facilities.
-* Documentation: User manual, Developer manual, Performance report.
+### Ethernet switch
+- Forwarding engine [prototyped].
+- STT [working; not merged].
+- Bonding (EtherChannel) [not done]. At least support use case of active/backup links to redundant switches.
 
-### Cloud Switch: Now being planned
+### Operation and maintenance
+- Logging [not done]. Syslog?
+- Counters [not done]. Interface statistics, event counters, etc.
+- Interrogation [not done]. Run arbitrary Lua code in a throw-away fork() and print results?
 
-Connect VMs together into one logical (virtual) distributed network spanning multiple data centers.
+### OpenStack
+- Quantum plugin [not started]. Python code in OpenStack to export the abstract network topology from MySQL into a snabbswitch config file.
+- Virtual network implementation [not started]. Read the config file and "make it so".
 
-* Logical (virtual) network topology description language.
-* Layer2-on-Layer3 overlay network based on STT/VXLAN.
-* Integration with one or more Cloud networking stacks: [libvirt](http://libvirt.org), [OpenStack](http://www.openstack.org/), [Eucalyptus](http://www.eucalyptus.com/), [OpenNebula](http://www.opennebula.com/), ...
+### Optimization
+- Profiling support [partly working]. `snabbswitch -p` and `perf top`. Great to get detailed metrics like "bytes of DRAM access per byte of Ethernet throughput".
+- Benchmark [mostly not done]. Create reference benchmarks based on variables for packet size, # ethernet ports, # CPU cores.
+- Data sheet [not started]. State conservative/dependable performance for a set of reference Snabb Switch platform/workload/configuration options.
 
-### Advanced Switching: Future work
-
-* [Link aggregation](http://en.wikipedia.org/wiki/Link_aggregation).
-* Packet filtering and access control.
-* Bandwidth metering, traffic shaping, and Quality-of-Service control.
-
-### Expanded compatibility: Future work
-
-* Hypervisor support: [Xen](http://www.xen.org), [VMware](http://www.vmware.com/), [VirtualBox](http://www.virtualbox.org/), [HyperV](http://en.wikipedia.org/wiki/Hyper-V).
-* Host OS support: Windows, FreeBSD, SmartOS, MacOSX.
-* Hardware support: Intel Folsum switching ASIC, Broadcom NIC.
-
-## Support
-
-Do you want to stimulate progress on the Snabb Switch roadmap? Contact [Snabb](http://www.snabb.co/) to see how you can help.
+### Documentation aka snabbswitch.pdf
+- PDF generation [done].
+- Write code and editing for reading:
+    - [drafted] Memory
+    - [drafted] PCI
+    - [rough] Hardware device drivers
+    - [rough] Linux vhost
+    - [no code] KVM
+    - [no code] OpenStack
+    - [no code] Diagnostics
