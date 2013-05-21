@@ -29,7 +29,7 @@ Follow the project by sending mail to [snabb-devel+subscribe@googlegroups.com](m
 
 ## Status
 
-We are hacking like crazy. I/O is mostly already there and switching mostly is not. First release will be in 2013. Jump in and help!
+We are hacking like crazy. I/O is mostly already there and the rest is mostly not. See [[Roadmap]]. Jump in and help!
 
 ## Community
 
