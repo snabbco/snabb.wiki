@@ -4,7 +4,7 @@
 Snabb Switch is a modern user-space ethernet networking stack:
 
 * Small: 10K lines of code for a 1MB stand-alone executable.
-* Efficient: [Kernel-bypass Ethernet device drivers](https://github.com/SnabbCo/snabbswitch/blob/master/src/intel10g.lua) plus [Linux/KVM vhost networking](http://blog.vmsplice.net/2011/09/qemu-internals-vhost-architecture.html).
+* Efficient: [Kernel-bypass 10G Ethernet device drivers](https://github.com/SnabbCo/snabbswitch/blob/master/src/intel10g.lua) plus [Linux/KVM vhost networking](http://blog.vmsplice.net/2011/09/qemu-internals-vhost-architecture.html).
 * Extensible: Imagine redesigning Cisco IOS in the style of Emacs.
 
 We are building a [Network Virtualization](http://en.wikipedia.org/wiki/Network_virtualization) solution as part of Snabb Switch:
