@@ -25,7 +25,7 @@ $ cd snabbswitch; make              # Builds LuaJIT in under 1 minute and snabbs
 $ sudo src/snabbswitch -l selftest  # Run builtin test routines on the available hardware
 ```
 
-See [[Hacking]] for more details.
+Send mail to [snabb-devel+subscribe@googlegroups.com](mailto:snabb-devel+subscribe@googlegroups.com) to follow the project.
 
 ## Status
 
