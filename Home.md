@@ -17,7 +17,7 @@ Snabb Switch is also suitable as the foundation for building network appliances 
 
 ## Get started
 
-You can run Snabb Switch on your own machine or via SSH to our [[Snabb Lab]].
+You can run Snabb Switch on your own machine or via SSH to our 200Gbps [[Snabb Lab]].
 
 ```shell
 $ git clone --recursive git@github.com:SnabbCo/snabbswitch.git
