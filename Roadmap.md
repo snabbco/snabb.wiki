@@ -31,7 +31,7 @@
 - Virtual network implementation [not started]. Read the config file and "make it so".
 
 ### Optimization
-- Profiling support [partly working]. `snabbswitch -p` and `perf top`. Great to get detailed metrics like "bytes of DRAM access per byte of Ethernet throughput".
+- Profiling support [partly working]. `snabbswitch -p` and `perf top`. It would be really fun to get detailed metrics like "bytes of DRAM access per byte of Ethernet throughput" and "Average number of L1/L2/L3 cache misses per packet" and so on.
 - Benchmark [mostly not done]. Create reference benchmarks based on variables for packet size, # ethernet ports, # CPU cores.
 - Data sheet [not started]. State conservative/dependable performance for a set of reference Snabb Switch platform/workload/configuration options.
 
