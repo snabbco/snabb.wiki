@@ -1,4 +1,3 @@
-
 Dear friends!
 
 Snabb News is a monthly summary of activity in the [Snabb Switch](http://snabb.co/snabbswitch/) project.
@@ -10,7 +9,7 @@ In May 2013 there has been a lot of hacking, new faces appearing on the mailing 
 ### snabbswitch.pdf
 
 [snabbswitch-31may2013.pdf](http://snabb.co/misc/snabbswitch-31may2013.pdf)
-is the Snabb Switch source code formatted as a book (`make book`). The
+is the Snabb Switch source code formatted as a book (by `make book` in src/). The
 typesetting has been lovingly crafted by Pete Kazmier. Currently about
 half of the chapters have had a first pass at editing. Take a preview!
 
@@ -39,7 +38,7 @@ packet "echo" workload (write N packets, read them back, write them
 again, loop, reusing buffers in a disciplined way). This packet rate
 is fairly steady whether the code runs with one 10G port or with
 traffic spread over 20 ports. See [snabb-devel](https://groups.google.com/forum/?fromgroups#!topic/snabb-devel/0EoyHHYDFPI). The same test with large
-packets (1500) initially shows 35 Gbps throughput.
+packets (1500 byte) initially shows 35 Gbps throughput.
 
 Multi-core parallel processing has been [sketched on a branch](https://github.com/SnabbCo/snabbswitch/compare/master...fork) but not debugged.
 
@@ -64,7 +63,7 @@ need them when controlling hardware NICs. See [snabb-devel thread](https://group
 
 Boy, this is taking a while to get working!
 
-We are having a big [design discussion on qemu-devel](https://groups.google.com/forum/?fromgroups#!topic/snabb-devel/G9XfbzVj2aw) about this. Stefan Hajnoczi generously sketched out in detail how we could add userspace vhost support to QEMU. Julian Stecklina is exploring an interesting idea for implementign whole PCI devices in an external process like Snabb Switch. Hopefully we can settle on a technical design soon.
+We are having a big [design discussion on qemu-devel](https://groups.google.com/forum/?fromgroups#!topic/snabb-devel/G9XfbzVj2aw) about this. Stefan Hajnoczi generously sketched out in detail how we could add userspace vhost support to QEMU. Julian Stecklina is exploring an interesting idea for implementing whole PCI devices in an external process like Snabb Switch. Hopefully we can settle on a technical design soon.
 
 ## Community
 
@@ -80,7 +79,7 @@ explore OpenStack Networking and the like.
 
 Snabb Switch is on the way to being a production-quality network virtualization system.
 
-Network Virtualization is genuinely exciting new area in networking.
+Network Virtualization is a genuinely exciting new area in networking.
 The cloud computing world has replaced physical machines with virtual
 machines and is now working hard on replacing physical networks with
 virtual networks. The technical way to do this is still open for debate.
@@ -126,7 +125,7 @@ Random trackables:
     Object                 Used         Limit    Utilization   Delta utilization
     Source code size       2,975        10,000   30%           -1%
     Object code            644K         1024K    64%           (same)
-    Compile time           0.67s        1.0s     49%           +18%
+    Compile time           0.67s        1.0s     67%           +18%
       incl. LuaJIT + libs  31s          60s      52%           +2%
 
 Notes:
