@@ -31,3 +31,5 @@ To create your own account:
     su - myusername                 # and now you are in business
 
 If the machine crashes, etc, you can connect to the Lights Out Manager (IPMI) on https://chur-lom.snabb.co/. (Username: snabb Password: ask Luke if you don't know). You can issue a power cycle there, or connect to the console using a Java applet. The CDROM contains an Ubuntu CD in case of emergency :-)
+
+We are grateful to [Silicom](http://www.silicom-usa.com/) for their sponsorship in the form of discounted network cards for this server. Thanks guys!
