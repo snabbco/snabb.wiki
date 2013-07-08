@@ -29,7 +29,7 @@ Follow the project by sending mail to [snabb-devel+subscribe@googlegroups.com](m
 
 ## Status
 
-We are hacking like crazy. I/O is mostly already there and the rest is mostly not. See [[Roadmap]] and [[Snabb News May 2013]].
+We are right now developing our first release. I/O is mostly already there and the rest is mostly not. See [[Roadmap]] and [[Snabb News May 2013]].
 
 ## Community
 
