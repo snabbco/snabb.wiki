@@ -11,7 +11,7 @@ We are building a [Network Virtualization](http://en.wikipedia.org/wiki/Network_
 
 * [Overlay networks](http://en.wikipedia.org/wiki/Overlay_network) based on [STT tunnels](https://datatracker.ietf.org/doc/draft-davie-stt/).
 * Network topology defined by simple Lua scripts.
-* Integration with [OpenStack Quantum Networking](https://wiki.openstack.org/wiki/Quantum).
+* Integration with [OpenStack Neutron Networking](https://wiki.openstack.org/wiki/Neutron).
 
 Snabb Switch is also suitable as the foundation for building network appliances such as firewalls and routers. You are welcome to build both free and commercial products with Snabb Switch under the terms of the Apache License 2.0.
 
