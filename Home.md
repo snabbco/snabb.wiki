@@ -9,7 +9,7 @@ Highlights of the software:
 
 * Processes millions of ethernet packets per second per core. Suitable for ISPs.
 * Speaks natively to Ethernet hardware, Hypervisors, and the Linux kernel.
-* You can customize it with [LuaJIT](http://luajit.org/luajit.html)
+* You can program it with [LuaJIT](http://luajit.org/luajit.html)
   extensions to do anything you want.
 
 Snabb Switch is 100% open source and runs as a stand-alone Linux
