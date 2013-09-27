@@ -1,19 +1,19 @@
 # Snabb Switch
 
 <a href="http://www.snabb.co"><img align="right" src="http://www.snabb.co/Tiger_snabb_256.png"/></a>
-Snabb Switch is a modern user-space ethernet networking stack for production use:
+Snabb Switch is a toolkit for solving novel problems in networking.
+Are you building a new kind of network appliance? You can use Snabb
+Switch to get the job done quicker and easier.
 
-* Small: 10K lines of [LuaJIT](http://www.luajit.org/) code for a 1MB stand-alone executable.
-* Efficient: [Kernel-bypass 10G Ethernet device drivers](https://github.com/SnabbCo/snabbswitch/blob/master/src/intel10g.lua) plus [Linux/KVM vhost networking](http://blog.vmsplice.net/2011/09/qemu-internals-vhost-architecture.html).
-* Extensible: Designed in the spirit of Emacs.
+Highlights of the software:
 
-We are building a [Network Virtualization](http://en.wikipedia.org/wiki/Network_virtualization) solution as part of Snabb Switch:
+* Processes millions of ethernet packets per second per core. Suitable for ISPs.
+* Speaks natively to Ethernet hardware, Hypervisors, and the Linux kernel.
+* You can customize it with [LuaJIT](http://luajit.org/luajit.html)
+  extensions to do anything you want.
 
-* [Overlay networks](http://en.wikipedia.org/wiki/Overlay_network) based on [STT tunnels](https://datatracker.ietf.org/doc/draft-davie-stt/).
-* Network topology defined by simple Lua scripts.
-* Integration with [OpenStack Neutron Networking](https://wiki.openstack.org/wiki/Neutron).
-
-Snabb Switch is also suitable as the foundation for building network appliances such as firewalls and routers. You are welcome to build both free and commercial products with Snabb Switch under the terms of the Apache License 2.0.
+Snabb Switch is 100% open source and runs as a stand-alone Linux
+userspace executable.
 
 ## Get started
 
@@ -21,8 +21,8 @@ You can run Snabb Switch on your own machine or via SSH to our 200Gbps [[Snabb L
 
 ```shell
 $ git clone --recursive git@github.com:SnabbCo/snabbswitch.git
-$ cd snabbswitch; make              # Builds LuaJIT in under 1 minute and snabbswitch in under 1 second
-$ sudo src/snabbswitch -l selftest  # Run builtin test routines on the available hardware
+$ cd snabbswitch; make                   # Builds LuaJIT in under 1 minute and snabbswitch in under 1 second
+$ sudo src/snabbswitch -l core.selftest  # Run builtin test routines on the available hardware
 ```
 
 Follow the project by sending mail to [snabb-devel+subscribe@googlegroups.com](mailto:snabb-devel+subscribe@googlegroups.com).
