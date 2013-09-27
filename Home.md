@@ -2,7 +2,7 @@
 
 <a href="http://www.snabb.co"><img align="right" src="http://www.snabb.co/Tiger_snabb_256.png"/></a>
 Snabb Switch is a toolkit for solving novel problems in networking.
-If you are building a new kind of network appliance then you can use Snabb
+If you are building a new packet-processing network appliance then you can use Snabb
 Switch to get the job done quicker and easier.
 
 Highlights of the software:
