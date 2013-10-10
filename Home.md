@@ -53,6 +53,6 @@ Snabb Switch is free and Open source software licensed under the [Apache 2.0 lic
 
 Want professional help to build a product on Snabb Switch? Contact [snabb.co](http://snabb.co/) or the community on the [snabb-devel@googlegroups.com](mailto:snabb-devel@googlegroups.com) mailing list.
 
-# Thanks
+## Thanks
 
 Thank you [Silicom](http://www.silicom-usa.com/) for supporting Snabb Switch with discounted network cards.
