@@ -87,6 +87,8 @@ together with:
 
 and especially to the many whose name is not listed above! Together we have made 2013 a wonderful first year for Snabb.
 
+To everybody else who wants to see what the fuss is all about: your New Year's resolution can be to subscribe to [snabb-devel](https://groups.google.com/forum/#!forum/snabb-devel) by sending an empty email to [snabb-devel+subscribe@googlegroups.com](mailto:snabb-devel+subscribe@googlegroups.com).
+
 ### Onward
 
 Now let's keep going and growing and make 2014 even better :-)
