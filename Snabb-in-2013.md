@@ -3,9 +3,9 @@ Hurray! We have made 2013 a wonderful first year for the Snabb project!
 Can you believe it was only in February that we opened our
 [snabb-devel](https://groups.google.com/forum/#!forum/snabb-devel)
 mailing list? Since then we have been sinking our teeth into important
-industrial problems, writing great software, and forming an idyllic
+industrial problems within Network Functions Virtualization and Software Defined Networking, writing great software, and forming an idyllic
 little community of people who want to solve networking problems with
-open source software running on x86 servers.
+high-level open source software running on x86 servers.
 
 ### Snabb Industry
 
