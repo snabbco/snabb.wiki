@@ -79,11 +79,11 @@ together with:
 * Software developers Alex, Antonios, Geoff, Javier, Julian, Justin, Mike, Nikolay, Pete, Pierre, Rahul, Simon, and Stefan.
 * Strategy makers Alessandra, Alex, Axel, Antti, Chase, Chris, Guido, John, Peter, Rainer, Rich, Shevek, Simon, Thomas, Tomislav, and Vish.
 * Sage counsellors Ann, Bryan, David, Mårten, and Mitchell.
-* Industry players Deutsche Telekom, OpenStack, QEMU, Redhat, SWITCH, Silicom, and Virtual Open Systems.
+* Industry players Deutsche Telekom, OpenStack, QEMU, Redhat, SWITCH, Silicom, Tail-f Systems, and Virtual Open Systems.
 
 and especially to the many whose name is not listed above! Together we have made 2013 a wonderful first year for Snabb.
 
-Now let's keep growing and make 2014 even better :-)
+Now let's keep going and growing and make 2014 even better :-)
 
 Sincerely,
 [Luke Gorrie](http://www.lukego.com/).
