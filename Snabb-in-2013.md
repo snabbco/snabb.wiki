@@ -33,16 +33,6 @@ makes it possible for companies to start new Snabb projects very
 quickly, and for each new project to strengthen the community with
 more code, experience, and opportunities for independent developers.
 
-We created the [Snabb
-Lab](https://github.com/SnabbCo/snabbswitch/wiki/Snabb-Lab) with
-high-end hardware for open source developers to use. Initially this
-was a humble pair of leased servers with 1Gbps NICs for driver
-development. Then we added a dual-Xeon with **200Gbps** (20 x 10GbE)
-ethernet capacity for performance testing. Now we are setting up a new
-development & regression testing server with 1G/10G/40G Ethernet cards
-from Intel, Mellanox, Solarflare, and Chelsio. Open source developers
-are welcome to ssh to these machines and put them to creative use (that's what they are for!)
-
 Our work is being watched with keen interest by many other players in
 the networking industry, both large and small. We can look forward to
 more industrial use of Snabb Switch by service providers, network
@@ -69,6 +59,18 @@ Here are some highlights of the software we wrote:
 * [Load generator](https://github.com/SnabbCo/snabbswitch/tree/master/src/designs/loadgen) for 200+ Mpps per core
 * "[App store](http://lukego.tumblr.com/post/52883669176)" framework for mix-and-match network functions.
 
+### Snabb Lab
+
+We created the [Snabb
+Lab](https://github.com/SnabbCo/snabbswitch/wiki/Snabb-Lab) with
+high-end hardware for open source developers to use. Initially this
+was a humble pair of leased servers with 1Gbps NICs for driver
+development. Then we added a dual-Xeon with **200Gbps** (20 x 10GbE)
+ethernet capacity for performance testing. Now we are setting up a new
+development & regression testing server with 1G/10G/40G Ethernet cards
+from Intel, Mellanox, Solarflare, and Chelsio. Open source developers
+are welcome to ssh to these machines and put them to creative use (that's what they are for!)
+
 ### Acknowledgements
 
 Snabb is the combined work of very many people. While it is not possible to
@@ -82,6 +84,8 @@ together with:
 * Industry players Deutsche Telekom, OpenStack, QEMU, Redhat, SWITCH, Silicom, Tail-f Systems, and Virtual Open Systems.
 
 and especially to the many whose name is not listed above! Together we have made 2013 a wonderful first year for Snabb.
+
+### Onward
 
 Now let's keep going and growing and make 2014 even better :-)
 
