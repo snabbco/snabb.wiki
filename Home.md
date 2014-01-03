@@ -15,6 +15,10 @@ Highlights of the software:
 Snabb Switch is 100% open source and runs as a stand-alone Linux
 userspace executable.
 
+## Status
+
+Read all about our first year of development: [[Snabb in 2013]].
+
 ## Get started
 
 You can run Snabb Switch on your own machine or via SSH to our 200Gbps [[Snabb Lab]].
@@ -26,10 +30,6 @@ $ sudo src/snabbswitch -l designs.basic.basic  # Run builtin basic tests
 ```
 
 Follow the project by sending mail to [snabb-devel+subscribe@googlegroups.com](mailto:snabb-devel+subscribe@googlegroups.com).
-
-## Status
-
-We are right now developing our first release. I/O is mostly already there and the rest is mostly not. See [[Roadmap]] and [[Snabb News May 2013]].
 
 ## Community
 
