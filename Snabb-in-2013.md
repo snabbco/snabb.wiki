@@ -81,7 +81,7 @@ and name at least a few. In that spirit we are all glad to be working
 together with:
 
 * Software developers Alex, Antonios, Geoff, Javier, Julian, Justin, Mike, Nikolay, Pete, Pierre, Rahul, Simon, and Stefan.
-* Strategy makers Alessandra, Alex, Axel, Antti, Calum, Carl, Chase, Chris, Guido, Ian, John, Peter, Rainer, Rich, Shevek, Simon, Thomas, Tomislav, and Vish.
+* Strategy makers Alessandra, Alex, Axel, Antti, Calum, Carl, Chase, Chris, Guido, Håkan, Ian, John, Peter, Rainer, Rich, Shevek, Simon, Thomas, Tomislav, and Vish.
 * Sage counsellors Ann, Bryan, David, Mårten, and Mitchell.
 * Industry players Deutsche Telekom, OpenStack, QEMU, Redhat, SWITCH, Silicom, Tail-f Systems, and Virtual Open Systems.
 
