@@ -47,9 +47,4 @@ The ports are cross-connected as follows:
 0000:82:00.1 <-> 0000:86:00.1 # reserved for VOSYS
 ```
 
-#### Reserved resources on chur
-
-* PCI addresses 
-
-
 We are grateful to [Silicom](http://www.silicom-usa.com/) for their sponsorship in the form of discounted network cards for this server. Thanks guys!
