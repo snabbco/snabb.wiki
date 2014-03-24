@@ -32,4 +32,24 @@ To create your own account:
 
 If the machine crashes, etc, you can connect to the Lights Out Manager (IPMI) on https://chur-lom.snabb.co/. (Username: snabb Password: ask Luke if you don't know). You can issue a power cycle there, or connect to the console using a Java applet. The CDROM contains an Ubuntu CD in case of emergency :-)
 
+The ports are cross-connected as follows:
+
+```
+0000:01:00.0 <-> 0000:09:00.0
+0000:01:00.1 <-> 0000:09:00.1
+0000:03:00.0 <-> 0000:88:00.0
+0000:03:00.1 <-> 0000:88:00.1
+0000:05:00.0 <-> 0000:8a:00.0
+0000:05:00.1 <-> 0000:8a:00.1
+0000:07:00.0 <-> 0000:84:00.0
+0000:07:00.1 <-> 0000:84:00.1
+0000:82:00.0 <-> 0000:86:00.0
+0000:82:00.1 <-> 0000:86:00.1
+```
+
+#### Reserved resources on chur
+
+* PCI addresses 
+
+
 We are grateful to [Silicom](http://www.silicom-usa.com/) for their sponsorship in the form of discounted network cards for this server. Thanks guys!
