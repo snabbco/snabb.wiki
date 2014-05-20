@@ -8,18 +8,6 @@ Want to be a known developer? Sure! Just edit [authorized_keys](https://github.c
 - Check with the mailing list before making global changes. (Not everybody wants your ultimate zsh config!)
 - Don't keep precious data on the servers. We might want to reinstall them at short notice.
 
-## How to run snabbswitch
-
-If two people run snabbswitch at the same time, on the same NICs, then funny things will happen. To avoid this please run your snabbswitch process like this:
-
-    sudo flock -x /tmp/snabb.lock ./snabbswitch ...
-
-which will first wait until any other snabbswitch process finishes. (If you think the other process is stuck e.g. have been waiting more than a minute then feel free to take the law into your own hands.)
-
-### arbon.snabb.co & bern.snabb.co
-
-Hetzner EX6 servers. Scheduled to be decommissioned.
-
 ### chur.snabb.co
 [<img src="http://snabb.co/misc/chur.jpg" align="right">](http://snabb.co/misc/chur-large.jpg)
 Performance testing server. Supermicro, dual Xeon-E5, 20 x 10GbE (Intel 82599ES).
@@ -46,5 +34,9 @@ The ports are cross-connected as follows:
 0000:82:00.0 <-> 0000:86:00.0 # reserved for VOSYS
 0000:82:00.1 <-> 0000:86:00.1 # reserved for VOSYS
 ```
+
+### arbon.snabb.co & bern.snabb.co
+
+Hetzner EX6 servers. Scheduled to be decommissioned.
 
 We are grateful to [Silicom](http://www.silicom-usa.com/) for their sponsorship in the form of discounted network cards for this server. Thanks guys!
