@@ -37,7 +37,7 @@ The ports are cross-connected as follows:
 ```
 0000:01:00.0 <-> 0000:09:00.0 # (free for all)
 0000:01:00.1 <-> 0000:09:00.1 # (free for all)
-0000:03:00.0 <-> 0000:88:00.0 # (free for all)
+0000:03:00.0 <-> 0000:88:00.0 # reserved for Antonio Nikishaev
 0000:03:00.1 <-> 0000:88:00.1 # reserved for Rahul
 0000:05:00.0 <-> 0000:8a:00.0 # reserved for Javier
 0000:05:00.1 <-> 0000:8a:00.1 # reserved for Luke
