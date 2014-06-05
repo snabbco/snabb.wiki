@@ -29,7 +29,7 @@ The ports are cross-connected as follows:
 0000:03:00.1 <-> 0000:88:00.1 # reserved for Rahul
 0000:05:00.0 <-> 0000:8a:00.0 # reserved for Javier
 0000:05:00.1 <-> 0000:8a:00.1 # reserved for Luke
-0000:07:00.0 <-> 0000:84:00.0 # reserved for VOSYS
+0000:07:00.0 <-> 0000:84:00.0 # reserved for loadgen test
 0000:07:00.1 <-> 0000:84:00.1 # reserved for VOSYS
 0000:82:00.0 <-> 0000:86:00.0 # reserved for VOSYS
 0000:82:00.1 <-> 0000:86:00.1 # reserved for VOSYS
