@@ -24,12 +24,12 @@ The sync master is implemented by a shell script called [neutron-sync-master](ht
 
 ![Snabb NFV: compute node](http://imgur.com/0qkhQkA.png)
 
-The Sync Agent and one or more Snabb NFV Traffic processes run on each compute node.
+Each compute node runs the Sync Agent and one or more Traffic processes.
 
-The **Snabb NFV Sync Agent** daemon periodically polls the Sync Master for an updated Neutron configuration. Each time the Neutron configuration changes the Sync Agent generates new configuration files for each of the Snabb NFV Traffic processes that are affected.
+The **Snabb NFV Sync Agent** periodically polls the Sync Master for an updated Neutron configuration. Each time the Neutron configuration changes the Sync Agent generates new configuration files for each of the Snabb NFV Traffic processes that are affected.
 
 The sync agent is a shell script called [neutron-sync-agent](https://github.com/SnabbCo/snabbswitch/blob/master/src/designs/neutron/neutron-sync-agent) and uses the [neutron2snabb](https://github.com/SnabbCo/snabbswitch/blob/master/src/designs/neutron/neutron2snabb) program to translate the master Neutron configuration into individual configuration files for each local traffic process.
 
-Each **Snabb NFV Traffic** process performs packet processing between one physical network port (PCI device) and all of the virtual machines connected to that port. Each traffic process loads its configuration from an individual file in its own native format. The running configuration is automatically updated when the configuration file changes.
+Each **Snabb NFV Traffic** process performs packet processing between one physical network port (PCI device) and all of the virtual machines connected to that port. Each traffic process loads its configuration from an individual file in its own native format. The running configuration is automatically updated when the configuration file changes. The traffic process is identified from the PCI address of the network device that it operates, for example `07:00.0`.
 
-For the standard high-performance deployment scenario each traffic process runs on a dedicated CPU core. In environments with more modest I/O requirements it is possible to assign multiple ports to the same traffic process or to assign hyperthreads instead of full CPU cores.
+For the standard high-performance deployment scenario each traffic process runs on a dedicated CPU core. The CPU core is configured to match the NUMA node of the PCI network device.
