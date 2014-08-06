@@ -32,4 +32,4 @@ Snabb Switch starts off by supporting Intel network cards. Intel is a good choic
 
 The [Intel 82574L data sheet](http://ark.intel.com/products/32209/Intel-82574L-Gigabit-Ethernet-Controller) is the reference documentation describing all the registers and shared memory data structures for DMA.
 
-The complete Snabb Switch device driver is found in [intel.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/intel.lua) with a little glue from [pci.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/pci.lua).
+The complete Snabb Switch device driver is found in [intel10g.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/apps/intel/intel10g.lua) with a little glue from [pci.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/lib/hardware/pci.lua).
