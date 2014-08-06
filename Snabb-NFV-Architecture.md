@@ -31,3 +31,5 @@ The Sync Agent daemon periodically polls the Sync Master for an updated Neutron 
 The sync agent is a shell script called [neutron-sync-agent](https://github.com/SnabbCo/snabbswitch/blob/master/src/designs/neutron/neutron-sync-agent) and uses the [neutron2snabb](https://github.com/SnabbCo/snabbswitch/blob/master/src/designs/neutron/neutron2snabb) program to translate the master Neutron configuration into individual configuration files for each local traffic process.
 
 Each Snabb NFV Traffic process performs packet processing between one physical network port (PCI device) and all of the virtual machines connected to that port. Each traffic process loads its configuration from an individual file in its own native format. The running configuration is automatically updated when the configuration file changes.
+
+For the standard high-performance deployment scenario each traffic process runs on a dedicated CPU core. In environments with more modest I/O requirements it is possible to assign multiple ports to the same traffic process or to assign hyperthreads instead of full CPU cores.
