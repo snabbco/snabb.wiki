@@ -2,7 +2,7 @@ Snabb NFV is deployed for OpenStack with components on the Network Node, the Dat
 
 ![Snabb NFV: overview](http://imgur.com/rwLWVe6.png)
 
-The overall design goal is to distribute a consistent snapshot of the Neutron network configuration to every node at a reasonable interval (e.g. one second) and to behave in a reasonable and predictable way when any node fails, restarts, or slows down.
+The design goal is to distribute a consistent snapshot of the Neutron network configuration to every node at a reasonable interval (e.g. one second) and to behave in a reasonable and predictable way when any node fails, restarts, or slows down.
 
 ## Network node
 
