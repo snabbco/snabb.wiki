@@ -2,7 +2,7 @@ Snabb NFV is deployed for OpenStack with components on the Network Node, the Dat
 
 ![Snabb NFV: overview](http://imgur.com/rwLWVe6.png)
 
-The software components for each node are shown below.
+This document describes the software used on each node.
 
 ## Network node
 
