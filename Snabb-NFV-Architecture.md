@@ -2,6 +2,8 @@ Snabb NFV is deployed with components on the Network Node, the Database Node, an
 
 ![Snabb NFV: overview](http://imgur.com/rwLWVe6.png)
 
+The software components for each node are shown below.
+
 ## Network node
 
 ![Snabb NFV: network node](http://imgur.com/gArCd5m.png)
