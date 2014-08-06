@@ -16,7 +16,7 @@ The Snabb NFV mechanism driver is most similar to the OpenDaylight mechanism dri
 
 ![Snabb NFV: database node](http://imgur.com/ePK0RpM.png)
 
-The **Snabb NFV Sync Master** runs on the database node. This is daemon periodically captures a consistent snapshot of the Neutron configuration and makes it available for synchronisation over the network.
+The **Snabb NFV Sync Master** runs on the database node. This daemon periodically captures a consistent snapshot of the Neutron configuration and makes it available for synchronisation over the network.
 
 The sync master is implemented by a shell script called [neutron-sync-master](https://github.com/SnabbCo/snabbswitch/blob/master/src/designs/neutron/neutron-sync-master). The database is periodically snapshotted into CSV files with `mysqldump` and published for synchronisation using `git`. The snapshot interval is configurable and defaults to once per second.
 
