@@ -2,13 +2,13 @@ Snabb NFV is deployed for OpenStack with components on the Network Node, the Dat
 
 ![Snabb NFV: overview](http://imgur.com/rwLWVe6.png)
 
-This document describes the software used on each node.
+The overall design goal is to distribute a consistent snapshot of the Neutron network configuration to every node at a reasonable interval (e.g. one second) and to behave in a reasonable and predictable way when a node fails, restarts, or slows down.
 
 ## Network node
 
 ![Snabb NFV: network node](http://imgur.com/gArCd5m.png)
 
-The **Snabb NFV ML2 Mechanism Driver** is deployed on the Network Node. This is a Python program that runs inside OpenStack Neutron. The Snabb mechanism driver implements *port binding* to assign selected ports to Snabb NFV. You can also run other mechanism drivers in parallel and bind other ports to those.
+The **Snabb NFV ML2 Mechanism Driver** is deployed on the Network Node. This is a Python module that runs inside OpenStack Neutron. The Snabb mechanism driver implements *port binding* to assign selected ports to Snabb NFV. You can also run other mechanism drivers in parallel and bind other ports to those.
 
 The Snabb NFV mechanism driver is most similar to the OpenDaylight mechanism driver.
 
