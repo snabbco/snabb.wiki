@@ -1,4 +1,4 @@
-Snabb NFV is deployed for OpenStack with components on the Network Node, the Database Node, and the Compute Nodes.
+[Snabb NFV](http://snabb.co/nfv.html) is deployed for OpenStack with components on the Network Node, the Database Node, and the Compute Nodes.
 
 ![Snabb NFV: overview](http://imgur.com/rwLWVe6.png)
 
