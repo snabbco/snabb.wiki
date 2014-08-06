@@ -32,4 +32,4 @@ The sync agent is a shell script called [neutron-sync-agent](https://github.com/
 
 Each **Snabb NFV Traffic** process performs packet processing between one physical network port (PCI device) and all of the virtual machines connected to that port. Each traffic process loads its configuration from an individual file in its own native format. The running configuration is automatically updated when the configuration file changes. The traffic process is identified from the PCI address of the network device that it operates, for example `07:00.0`.
 
-For the standard high-performance deployment scenario each traffic process runs on a dedicated CPU core. The CPU core is configured to match the NUMA node of the PCI network device.
+For the standard high-performance deployment scenario each traffic process runs on a dedicated CPU core. For peak performance the traffic process should be assigned a CPU core and PCI network device that both belong to the same NUMA node.
