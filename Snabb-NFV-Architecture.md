@@ -1,4 +1,4 @@
-![Snabb NFV: overview](http://imgur.com/rwLWVe6)
+![Snabb NFV: overview](http://imgur.com/rwLWVe6.png)
 
 ![Snabb NFV: network node](http://imgur.com/gArCd5m.png)
 
