@@ -20,7 +20,17 @@ Install the [`snabb-sync-master`](https://github.com/SnabbCo/snabbswitch/blob/ma
 | `SYNC_LISTEN_HOST`  |`localhost`| Host/address for this sync master daemon to listen on.
 | `SYNC_LISTEN_PORT`  |`9418`|Port number for this sync master daemon to listen on.
 
+Example:
+
+```
+DB_USER=mysql
+DB_PASSWORD=mysql
+DB_DUMP_PATH=/var/snabbswitch/sync-master/neutron
+SYNC_LISTEN_HOST=syncmasterhost
+```
 ## Compute node
+
+### Sync agent
 
 Install the [`neutron-sync-agent`](https://github.com/SnabbCo/snabbswitch/blob/master/src/designs/neutron/neutron-sync-agent). This daemon will download updated Neutron database table snapshots and translate them into updated configuration files for the local traffic daemons (below). The sync agent reads its configuration from the following environment variables:
 
@@ -30,4 +40,16 @@ Install the [`neutron-sync-agent`](https://github.com/SnabbCo/snabbswitch/blob/m
 | `SNABB_DIR`         | `/var/snabbswitch/networks` | Directory to store configuration files for traffic processes. |
 | `NEUTRON2SNABB`     | | Path to the `neutron2snabb` helper program. This program performs the translation of the Neutron database into the relevant configuration file for each traffic process. |
 | `SYNC_HOST`         | | Sync master daemon host address. |
+| `SYNC_PATH`         | | Path name of the configuration on the SYNC server. (Same as basename of `DB_DUMP_PATH` on the sync master.) |
 | `SYNC_INTERVAL`     | 1 (second) | Time interval between synchronization checks (in seconds). |
+
+Example:
+
+```
+SYNC_HOST=syncmasterhost
+SYNC_PATH=neutron
+NEUTRON2SNABB=neutron2snabb # Find with PATH
+```
+
+### Traffic processes
+
