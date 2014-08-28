@@ -60,3 +60,18 @@ snabbnfv-traffic 0000:07:00.0 \
                  /var/snabbswitch/network/port0 \
                  /var/snabbswitch/vhost-user-sockets
 ```
+
+Each traffic process should be started using _numactl_ to be pinned
+to a particular NUMA node and CPU. We define a file that describes the
+mapping of PCI addresses to NUMA nodes in CPU. The file is in _/etc/default/snabb-nfv-traffic_. An example content of the file
+
+```
+#<PCI-address> <NUMA node> <CPU affinity>
+0000:01:00.0   0           0
+0000:03:00.0   0           2
+0000:05:00.0   0           4
+0000:82:00.0   1           12
+0000:84:00.0   1           14
+0000:86:00.0   1           16
+```
+
