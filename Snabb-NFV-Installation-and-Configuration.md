@@ -53,3 +53,8 @@ NEUTRON2SNABB=neutron2snabb # Find with PATH
 
 ### Traffic processes
 
+Setup one traffic process for each physical port:
+
+```
+snabbnfv-traffic 0000:07:00.0 /var/snabbswitch/network/port0 /var/snabbswitch/vhost-user-sockets
+```
