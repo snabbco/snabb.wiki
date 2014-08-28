@@ -28,4 +28,6 @@ Install the [`neutron-sync-agent`](https://github.com/SnabbCo/snabbswitch/blob/m
 | ------------------- | ------- | ------- |
 | `NEUTRON_DIR`       | `/var/snabbswitch/neutron` | Directory to store Neutron database snapshots. |
 | `SNABB_DIR`         | `/var/snabbswitch/networks` | Directory to store configuration files for traffic processes. |
-
+| `NEUTRON2SNABB`     | | Path to the `neutron2snabb` helper program. This program performs the translation of the Neutron database into the relevant configuration file for each traffic process. |
+| `SYNC_HOST`         | | Sync master daemon host address. |
+| `SYNC_INTERVAL`     | 1 (second) | Time interval between synchronization checks (in seconds). |
