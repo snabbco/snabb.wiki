@@ -6,7 +6,7 @@ Install and enable the Snabb NFV mechanism driver for Neutron.
 
 ## Database node
 
-Install the [`snabb-sync-master`](https://github.com/SnabbCo/snabbswitch/blob/master/src/designs/neutron/neutron-sync-master) script. The script reads it configuration from the following environment variables:
+Install the [`snabb-sync-master`](https://github.com/SnabbCo/snabbswitch/blob/master/src/designs/neutron/neutron-sync-master) script. This daemon will snapshot the Neutron MySQL tables and make them available for sync. The script reads its configuration from the following environment variables:
 
 | Variable            | Default | Meaning |
 | ------------------- | ------- | ------- |
@@ -21,4 +21,11 @@ Install the [`snabb-sync-master`](https://github.com/SnabbCo/snabbswitch/blob/ma
 | `SYNC_LISTEN_PORT`  |`9418`|Port number for this sync master daemon to listen on.
 
 ## Compute node
+
+Install the [`neutron-sync-agent`](https://github.com/SnabbCo/snabbswitch/blob/master/src/designs/neutron/neutron-sync-agent). This daemon will download updated Neutron database table snapshots and translate them into updated configuration files for the local traffic daemons (below). The sync agent reads its configuration from the following environment variables:
+
+| Variable            | Default | Meaning |
+| ------------------- | ------- | ------- |
+| `NEUTRON_DIR`       | `/var/snabbswitch/neutron` | Directory to store Neutron database snapshots. |
+| `SNABB_DIR`         | `/var/snabbswitch/networks` | Directory to store configuration files for traffic processes. |
 
