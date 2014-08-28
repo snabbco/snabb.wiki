@@ -12,7 +12,7 @@ Install the [`snabb-sync-master`](https://github.com/SnabbCo/snabbswitch/blob/ma
 | ------------------- | ------- | ------- |
 | `DB_USER`           || MySQL database username for accessing Neutron tables|
 | `DB_PASSWORD`       || MySQL database password.
-| `DB_DUMP_PATH`      || Path where the database sync snapshot should be created.
+| `DB_DUMP_PATH`      || Path where the database sync snapshot should be created.    NOTE: Must be writable by the mysql unix user.
 | `DB_HOST`           |`localhost`| MySQL database hostname.
 | `DB_PORT`           |`3306`| MySQL database port number.
 | `DB_NEUTRON`        |`neutron_ml2`| MySQL database name containing Neutron configuration.
