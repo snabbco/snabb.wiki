@@ -31,15 +31,68 @@ compute01|port2|1|202|2003:1:3::
 
 ## Create Neutron base networks and subnets
 
+Create a network for each zone that we will use:
+
 ```
-neutron net-create ...
-neutron subnet-create ...
-...
+neutron net-create 1 --provider:network_type zone --provider:segmentation-id 1
+neutron net-create 2 --provider:network_type zone --provider:segmentation-id 2
+neutron net-create 3 --provider:network_type zone --provider:segmentation-id 3
+```
+
+Create a subnet for each zone that we can allocate preliminary IP addresses from:
+
+```
+neutron subnet-create --ip-version 6 1 0::0/0 --no-gateway --allocation-pool start=0::10,end=0::ffff:ffff:ffff:ffff
+neutron subnet-create --ip-version 6 1 0::0/0 --no-gateway --allocation-pool start=0::10,end=0::ffff:ffff:ffff:ffff
+neutron subnet-create --ip-version 6 1 0::0/0 --no-gateway --allocation-pool start=0::10,end=0::ffff:ffff:ffff:ffff
 ```
 
 ## Test scenarios
 
-### Boot VM with one NIC
+### VM with one NIC
+
+Commands:
 
 ```
-nova boot -nic x
+# Create a port in zone 1
+$ neutron port-create 1
+# Boot VM with this port attached
+$ nova boot --flavor F --image I --nic port-id=<port-id>
+```
+
+**Expected results:**
+
+Virtual machine boots successfully.
+
+Port object is updated with the following `vif_details` attributes (seen with `neutron port-show`):
+
+| Key            |Value
+| -------------- | ----
+| `zone_host`    | Hostname of selected compute host
+| `zone_port`    | Name of selected physical port
+| `zone_ip`      | IP address assigned (matching physical port)
+| `zone_vlan`    | VLAN assigned (matching physical port)
+
+### VM with two NICs
+
+Commands:
+
+```
+# Create Neutron ports in two different zones
+$ neutron port-create 1
+$ neutron port-create 2
+# Boot a VM with both ports attached
+$ nova boot --flavor F --image I --nic port-id=<first-port-id> --nic port-id=<second-port-id>
+```
+
+**Expected results:**
+
+Virtual machine boots successfully.
+
+Port objects are updated with `vif_details` corresponding to the case above.
+
+### VM with two high-bandwidth NICs
+### Two VMs, same zone, same port
+### Two VMs, different zone, same port
+### Two VMs, same zone, different port
+### Two VMs, different zone, different port
