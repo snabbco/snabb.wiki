@@ -98,6 +98,7 @@ Port objects are updated with `vif_details` corresponding to the case above.
 ### Two VMs, different zone, different port
 ### Two VMs, bandwidth limited
 ### Two VMs, security group restricted
+### Two VMs, L2TPv3 tunnelled
 ### Large zone file
 ### Many VMs
 ### Restart database
