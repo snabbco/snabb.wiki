@@ -92,10 +92,60 @@ Virtual machine boots successfully.
 Port objects are updated with `vif_details` corresponding to the case above.
 
 ### VM with two high-bandwidth NICs
-### Two VMs, same zone, same port
-### Two VMs, different zone, same port
-### Two VMs, same zone, different port
-### Two VMs, different zone, different port
+
+Commands:
+
+```
+# Create two ports each with 10Gbps bandwidth
+$ neutron port-create 1 -binding:profile type=dict zone_gbps=10
+$ neutron port-create 2 -binding:profile type=dict zone_gbps=10
+
+# Boot VM with this port attached
+$ nova boot --flavor F --image I --nic port-id=<first-port-id> --nic port-id=<second-port-id>
+```
+
+**Expected results:**
+
+Virtual machine boots successfully.
+
+The ports are assigned to separate physical NICs: Check that port has a different value for `vif_details.zone_port`.
+
+### Two VMs, same zone
+
+Commands:
+
+```
+# Create first VM
+$ neutron port-create 1
+$ nova boot --flavor F --image I --nic port-id=<port-id from prev command>
+# Create second VM
+$ neutron port-create 1
+$ nova boot --flavor F --image I --nic port-id=<port-id from prev command>
+```
+**Expected results:**
+
+Both VMs boot successfully.
+
+The VMs can ping each other.
+
+### Two VMs, different zone
+
+Commands:
+
+```
+# Create first VM
+$ neutron port-create 1
+$ nova boot --flavor F --image I --nic port-id=<port-id from prev command>
+# Create second VM
+$ neutron port-create 2
+$ nova boot --flavor F --image I --nic port-id=<port-id from prev command>
+```
+**Expected results:**
+
+Both VMs boot successfully.
+
+The VMs cannot ping each other.
+
 ### Two VMs, bandwidth limited
 ### Two VMs, security group restricted
 ### Two VMs, L2TPv3 tunnelled
