@@ -18,7 +18,7 @@ To create your own account:
     useradd -G sudo -m myusername   # Create account
     su - myusername                 # and now you are in business
 
-The machine has 10 Intel 82599-based NICs each with a pair of cross-connected 10G ports. See all available ports with `lspci | grep 10-Gigabit`.
+See all available ports with `lspci | grep 10-Gigabit`.
 
 ### arbon.snabb.co & bern.snabb.co
 
