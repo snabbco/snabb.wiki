@@ -10,11 +10,11 @@ Want to be a known developer? Sure! Just edit [authorized_keys](https://github.c
 
 ## Servers
 
-Name | Purpose | SSH Host | SSH Port | Xeon model | NICs
+Name | Purpose | SSH | Xeon model | NICs
 ---- | ------- | -------- | -------- | ------ | ----
-chur | For everybody | lab1.snabb.co | 2020 | 2x E5 2650 | 20 x 10G (Intel 82599)
-davos | Continuous Integration tests & driver development | lab1.snabb.co | 2000 | 2x E5 2603 | Diverse 10G/40G: Intel, SolarFlare, Mellanox, Chelsio, Broadcom. Installed upon request.
-grindelwald | Snabb NFV testing | lab1.snabb.co | 2010 | 2x E5 2697v2 | 12 x 10G (Intel 82599)
+chur | For everybody | lab1.snabb.co port 2020| 2x E5 2650 | 20 x 10G (Intel 82599)
+davos | Continuous Integration tests & driver development | lab1.snabb.co port 2000 | 2x E5 2603 | Diverse 10G/40G: Intel, SolarFlare, Mellanox, Chelsio, Broadcom. Installed upon request.
+grindelwald | Snabb NFV testing | lab1.snabb.co port 2010 | 2x E5 2697v2 | 12 x 10G (Intel 82599)
 
 ## Get started
 
