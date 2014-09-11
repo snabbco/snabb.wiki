@@ -1,0 +1,31 @@
+Servers devoted to the Snabb Switch project and usable by all known developers.
+
+Want to be a known developer? Sure! Just edit [authorized_keys](https://github.com/SnabbCo/snabbswitch/blob/master/authorized_keys) and send a pull request. No fuss.
+
+## Guidelines
+
+- Feel at home. These servers are here for you to play with and enjoy.
+- Check with the mailing list before making global changes. (Not everybody wants your ultimate zsh config!)
+- Don't keep precious data on the servers. We might want to reinstall them at short notice.
+
+## Servers
+
+Name | Purpose | SSH Host | SSH Port | Xeon model | NICs
+---- | ------- | -------- | -------- | ------ | ----
+chur | For everybody's use | lab1.snabb.co | 2020 | 2x E5 2650 | 20 x 10G (Intel 82599)
+davos | Continuous Integration tests & driver development | lab1.snabb.co | 2000 | 2x E5 2603 | Diverse 10G/40G: Intel, SolarFlare, Mellanox, Chelsio, Broadcom (installed upon request)
+grindelwald | Snabb NFV testing | lab1.snabb.co | 2010 | 2x E5 2697v2 | 12 x 10G (Intel 82599)
+
+## Get started
+
+You are welcome to play, test, and develop on `chur.snabb.co`. Once your SSH key is authorized (above) you can create a private account like this:
+
+    ssh -p 2020 root@lab1.snabb.co  # Login to chur
+    useradd -G sudo -m myusername   # Create account
+    su - myusername                 # and now you are in business
+
+See all available ports with `lspci | grep 10-Gigabit`.
+
+## Thanks
+
+We are grateful to [Silicom](http://www.silicom-usa.com/) for their sponsorship in the form of discounted network cards for `chur`. Thanks gang!
