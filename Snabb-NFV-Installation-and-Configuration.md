@@ -32,6 +32,8 @@ SYNC_LISTEN_HOST=syncmasterhost
 
 ### Server setup
 
+The Snabb NFV data plane requires compute nodes to have a specific hardware and kernel setup. These requirements are based on the standard recommendations from Intel for high performance data planes. (See [Intel DPDK](http://dpdk.org/doc/intel/dpdk-start-linux-1.7.0.pdf) recommendations for more background.)
+
 #### Hardware setup:
 
 1. Network interfaces based on Intel 82599 ethernet controller.
