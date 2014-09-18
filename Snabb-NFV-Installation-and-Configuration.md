@@ -1,1 +1,1 @@
-Moved to the [[Snabb NFV wiki]](https://github.com/SnabbCo/snabb-nfv/wiki/Software-installation).
+Moved to the [Snabb NFV wiki](https://github.com/SnabbCo/snabb-nfv/wiki/Software-installation).
