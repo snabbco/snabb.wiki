@@ -54,7 +54,7 @@ You could reserve these resources:
 * CPU cores 0-3 (CPU0) and 18-21 (CPU1).
 * Corresponding Hyperthreads 36-39 (CPU0) and 54-57 (CPU1). (If Hyperthreads are enabled in hardware.)
 
-The details of how to reserve CPUs and assigned them to Snabb Switch processes are given below.
+The details of how to reserve CPUs and assign them to Snabb Switch processes are given below.
 
 #### Kernel parameters setup
 
