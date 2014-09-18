@@ -30,6 +30,24 @@ SYNC_LISTEN_HOST=syncmasterhost
 ```
 ## Compute node
 
+### Server setup
+
+#### Hardware setup:
+
+1. Network interfaces based on Intel 82599 ethernet controller.
+2. Network cards in suitable PCIe slots (typically PCIe 2.0/3.0 x8).
+3. Network cards connected to CPUs (NUMA nodes) as desired. For example, spread equally between nodes.
+
+#### Kernel parameter (grub) setup:
+
+1. Disable the IOMMU: `intel_iommu=off`.
+2. Enable 1GB huge pages: `default_hugepagesz=1G hugepagesz=1G`.
+3. Reserve all memory for virtual machines as huge pages. Example for 256 x 1GB pages: `hugepages=256`.
+
+On Ubuntu 14.04 this could be accomplished with this line in `/etc/default/grub`:
+
+    GRUB_CMDLINE_LINUX_DEFAULT="default_hugepagesz=1G hugepagesz=1G hugepages=256 intel_iommu=off"
+
 ### Sync agent
 
 Install the [`neutron-sync-agent`](https://github.com/SnabbCo/snabbswitch/blob/master/src/designs/neutron/neutron-sync-agent). This daemon will download updated Neutron database table snapshots and translate them into updated configuration files for the local traffic daemons (below). The sync agent reads its configuration from the following environment variables:
@@ -74,4 +92,3 @@ mapping of PCI addresses to NUMA nodes in CPU. The file is in _/etc/default/snab
 0000:84:00.0   1           14
 0000:86:00.0   1           16
 ```
-
