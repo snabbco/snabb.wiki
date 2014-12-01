@@ -26,6 +26,10 @@ You are welcome to play, test, and develop on `chur.snabb.co`. Once your SSH key
 
 See all available ports with `lspci | grep 10-Gigabit`.
 
+The NICs are dual port cards and the ports of each card are cabled together. So PCI address 0000:xx:00.{0,1} are connected to each other.
+
+(The NICs also have a hardware loop back mode that ca be handy for testing "real" traffic even with only one port and unknown cabling.)
+
 ## Thanks
 
 We are grateful to [Silicom](http://www.silicom-usa.com/) for their sponsorship in the form of discounted network cards for `chur`. Thanks gang!
