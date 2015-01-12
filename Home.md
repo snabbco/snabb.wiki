@@ -29,6 +29,8 @@ $ cd snabbswitch; make       # Builds LuaJIT in under 1 minute and snabbswitch i
 $ cd src; sudo make test     # Run builtin basic tests
 ```
 
+New users will want to begin their Snabb journey using the [Getting Started Guide](https://github.com/SnabbCo/snabbswitch/wiki/Getting-Started-Guide).
+
 Follow the project by sending mail to [snabb-devel+subscribe@googlegroups.com](mailto:snabb-devel+subscribe@googlegroups.com).
 
 ## Community
