@@ -18,7 +18,7 @@ The following commands clone the snabbswitch repo, compile the software, and
 install the luajit and snabb binaries. Note that the output of the
 command is omitted. 
 
-```shell
+```
 sudo apt-get update 
 sudo apt-get -y install build-essential git 
 git clone --recursive https://github.com/SnabbCo/snabbswitch.git 
@@ -54,14 +54,13 @@ interface without any problems.
 
 Create the veth pair using the below commands. 
 
-```shell
+```
 sudo ip link add veth0 type veth peer name veth1 
 sudo ip link set dev veth0 up 
 sudo ip link set dev veth1 up 
 ```
 
-You can find the sprayer source code in the snabbswitch repo in the 
-src/apps/sprayer directory. The contents of first_script.lua are shown below. 
+The contents of first_script.lua are shown below. 
 
 ```lua
 #!/usr/bin/env snabb
@@ -91,7 +90,7 @@ veth0).
 Make the script executable using 'chmod +x first_script.lua'. Run 'sudo 
 ./first_script.lua'. You should see the following output. 
 
-```shell
+```
 snabb@ubuntu:~$ sudo ./first_script.lua 
 link report 5 sent on capture.output -> sprayer.rx (loss rate: 0%)) 
 snabb@ubuntu:~$ 
@@ -99,7 +98,7 @@ snabb@ubuntu:~$
 
 In your other window, traceroute will capture the outbound packets on veth0. 
 
-```shell
+```
 root@ubuntu:~# tcpdump -i veth0
 tcpdump: WARNING: veth0: no IPv4 address assigned
 tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
@@ -137,7 +136,7 @@ which moves packets from the input to output ports.
 Create a snabbswitch/src/apps/sprayer directory, enter the directory, 
 and write the following code to sprayer.lua. 
 
-```sprayer.lua
+```lua
 module(..., package.seeall)
 
 local app = require("core.app")
@@ -207,7 +206,7 @@ allows you to do a quick 'make && sudo ./test_sprayer.lua'.
 
 Here is the expected output if you use the provided input.pcap file. 
 
-```shell
+```
 snabb@ubuntu:~/snabbswitch/src$ make && sudo ./test_sprayer.lua
 LUA       obj/apps/sprayer/sprayer_lua.o
 LUA       obj/test_sprayer_lua.o
