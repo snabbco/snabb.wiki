@@ -24,7 +24,7 @@ Read all about our first year of development: [[Snabb in 2013]].
 You can run Snabb Switch on your own machine or via SSH to our 200Gbps [[Snabb Lab]].
 
 ```shell
-$ git clone --recursive git@github.com:SnabbCo/snabbswitch.git
+$ git clone --recursive https://github.com/SnabbCo/snabbswitch.git
 $ cd snabbswitch; make       # Builds LuaJIT in under 1 minute and snabbswitch in under 1 second
 $ cd src; sudo make test     # Run builtin basic tests
 ```
