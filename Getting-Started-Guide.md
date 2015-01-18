@@ -23,9 +23,6 @@ sudo apt-get update
 sudo apt-get -y install build-essential git 
 git clone --recursive https://github.com/SnabbCo/snabbswitch.git 
 cd  snabbswitch 
-git config --global user.name "Your_Name" 
-git config  --global user.email "Your Email address" 
-git checkout 7f2c230ef6a 
 make 
 sudo cp src/snabb /usr/local/bin/snabb 
 ```
@@ -69,11 +66,11 @@ local app = require("core.app")
 local config = require("core.config")
 local pcap = require("apps.pcap.pcap")
 local link = require("core.link")
-local RawSocket = require("apps.socket.raw")
+local raw = require("apps.socket.raw")
 
 local c = config.new()
 config.app(c, "capture", pcap.PcapReader, "input.pcap")
-config.app(c, "sprayer", RawSocket, "veth0")
+config.app(c, "sprayer", raw.RawSocket, "veth0")
 
 config.link(c, "capture.output -> sprayer.rx")
 
