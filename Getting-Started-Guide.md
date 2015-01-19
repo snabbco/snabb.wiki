@@ -185,7 +185,7 @@ local packet = require("core.packet")
 local sprayer = require("apps.sprayer.sprayer")
 
 local c = config.new()
-config.app(c, "capture", pcap.PcapReader, "/tmp/input.pcap")
+config.app(c, "capture", pcap.PcapReader, "apps/sprayer/input.pcap")
 config.app(c, "spray_app", sprayer.Sprayer)
 config.app(c, "output_file", pcap.PcapWriter, "/tmp/output.pcap")
 
