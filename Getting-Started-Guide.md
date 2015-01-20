@@ -57,7 +57,7 @@ sudo ip link set dev veth0 up
 sudo ip link set dev veth1 up 
 ```
 
-The contents of first_script.lua are shown below. 
+You can find first_script.lua in the src/apps/sprayer directory. The contents of first_script.lua are shown below. 
 
 ```lua
 #!/usr/bin/env snabb
@@ -78,14 +78,14 @@ app.configure(c)
 app.main({duration=1})
 ```
 
-The input.pcap file is included. Feel free to subsitute your own packet 
-capture file. 
+The input.pcap file is included in the sprayer directory. Edit the source
+to use your own capture file.
 
 Open a second terminal window and run tcpdump on veth0 (sudo tcpdump -i 
 veth0). 
 
-Make the script executable using 'chmod +x first_script.lua'. Run 'sudo 
-./first_script.lua'. You should see the following output. 
+From the sprayer directory, execute 'sudo ./first_script.lua'. You should see
+the following output. 
 
 ```
 snabb@ubuntu:~$ sudo ./first_script.lua 
@@ -130,8 +130,7 @@ Snabb apps are required to implement one method: new. The 'new' method
 returns an instance of your app. An optional method we'll use is 'push', 
 which moves packets from the input to output ports. 
 
-Create a snabbswitch/src/apps/sprayer directory, enter the directory, 
-and write the following code to sprayer.lua. 
+Let's examine the app in the file src/apps/sprayer/sprayer.lua.
 
 ```lua
 module(..., package.seeall)
@@ -171,8 +170,8 @@ function Sprayer:process_packet(i, o)
 end
 ```
 
-Create a test_sprayer.lua file in snabbswitch/src/ using the following 
-contents. 
+We'll use test_sprayer.lua--also in the sprayer directory--as the configuration
+script for the sprayer app. 
 
 ```lua 
 #!~/snabbswitch/src/snabb
@@ -198,7 +197,7 @@ app.main({duration=1})
 
 The snabb firmware must be rebuilt any time you make changes to apps.
 Referencing the binary in snabbswitch/src in the configuration script 
-allows you to do a quick 'make && sudo ./test_sprayer.lua'.
+allows you to do a quick 'make && sudo ./test_sprayer.lua' from the src directory.
 
 Here is the expected output if you use the provided input.pcap file. 
 
