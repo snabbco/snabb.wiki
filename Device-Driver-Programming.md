@@ -11,7 +11,7 @@ Hardware only understands physical memory addresses. Thankfully every virtual me
 Snabb Switch uses the following mechanisms for DMA:
 
 * `mlockall()` system call to obtain a stable virtual-physical mapping for the whole process.
-* `/proc/self/pagemap` to translate virtual to physical addresses. See `map()` in [memory.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/memory.lua) and `phys_page()` in [snabb.c](https://github.com/SnabbCo/snabbswitch/blob/master/src/snabb.c) for details.
+* `/proc/self/pagemap` to translate virtual to physical addresses. See `map()` in [core/memory.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/core/memory.lua) and `phys_page()` in [core/memory.c](https://github.com/SnabbCo/snabbswitch/blob/master/src/core/memory.c) for details.
 * `mmap()` of `/dev/mem` to access raw physical memory for packet buffers (but we'll find a better way to do this soon).
 
 ## Memory-Mapped I/O (MMIO)
@@ -24,7 +24,7 @@ Here are some examples of how hardware registers are used with Intel NICs:
 * Transmit and receive registers are used to communicate which parts of available memory are ready for DMA. The TDT (Transmit Descriptor Tail) register tells hardware how many transmit requests software has written into memory for DMA, and the TDH (Transmit Descriptor Head) register reports back to software how many of these requests have been processed.
 * The Device Control Register (CTRL) can be written with values to cause actions. For example, writing with bit #26 set (e.g. value 0x4000000) will cause the NIC to perform a full hardware reset.
 
-Hardware registers are made accessible by pointers within the Snabb Switch process by making an `mmap()` system call to a file in the Linux `/sys/bus/pci/devices` [sysfs filesystem](http://en.wikipedia.org/wiki/Sysfs). See `map_pci_memory()` in [pci.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/pci.lua) for the frontend and `map_pci_resource()` in [snabb.c](https://github.com/SnabbCo/snabbswitch/blob/master/src/snabb.c) for the backend.
+Hardware registers are made accessible by pointers within the Snabb Switch process by making an `mmap()` system call to a file in the Linux `/sys/bus/pci/devices` [sysfs filesystem](http://en.wikipedia.org/wiki/Sysfs). See `map_pci_memory()` in [lib/hardware/pci.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/lib/hardware/pci.lua) for the frontend and `map_pci_resource()` in [lib/hardware/pci.c](https://github.com/SnabbCo/snabbswitch/blob/master/src/lib/hardware/pci.c) for the backend.
 
 ## The hardware and device driver
 
@@ -32,4 +32,4 @@ Snabb Switch starts off by supporting Intel network cards. Intel is a good choic
 
 The [Intel 82574L data sheet](http://ark.intel.com/products/32209/Intel-82574L-Gigabit-Ethernet-Controller) is the reference documentation describing all the registers and shared memory data structures for DMA.
 
-The complete Snabb Switch device driver is found in [intel10g.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/apps/intel/intel10g.lua) with a little glue from [pci.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/lib/hardware/pci.lua).
+The complete Snabb Switch device driver is found in [apps/intel/intel10g.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/apps/intel/intel10g.lua) with a little glue from [lib/hardware/pci.lua](https://github.com/SnabbCo/snabbswitch/blob/master/src/lib/hardware/pci.lua).
