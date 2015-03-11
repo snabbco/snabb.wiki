@@ -164,8 +164,6 @@ function Sprayer:process_packet(i, o)
    -- drop every other packet
    if self.packet_counter % 2 == 0 then
       link.transmit(o, p)
-   else
-      packet.deref(p)
    end
 end
 ```
@@ -174,8 +172,6 @@ We'll use test_sprayer.lua--also in the sprayer directory--as the configuration
 script for the sprayer app. 
 
 ```lua 
-#!~/snabbswitch/src/snabb
-
 local app = require("core.app")
 local config = require("core.config")
 local pcap = require("apps.pcap.pcap")
@@ -202,7 +198,7 @@ allows you to do a quick 'make && sudo ./test_sprayer.lua' from the src director
 Here is the expected output if you use the provided input.pcap file. 
 
 ```
-snabb@ubuntu:~/snabbswitch/src$ make && sudo ./test_sprayer.lua
+snabb@ubuntu:~/snabbswitch/src$ make && sudo ./snabb snsh ./test_sprayer.lua
 LUA       obj/apps/sprayer/sprayer_lua.o
 LUA       obj/test_sprayer_lua.o
 LINK      snabb
