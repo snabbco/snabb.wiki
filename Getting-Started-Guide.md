@@ -60,8 +60,6 @@ sudo ip link set dev veth1 up
 You can find first_script.lua in the src/apps/sprayer directory. The contents of first_script.lua are shown below. 
 
 ```lua
-#!/usr/bin/env snabb
-
 local app = require("core.app")
 local config = require("core.config")
 local pcap = require("apps.pcap.pcap")
@@ -88,7 +86,7 @@ From the sprayer directory, execute 'sudo ./first_script.lua'. You should see
 the following output. 
 
 ```
-snabb@ubuntu:~$ sudo ./first_script.lua 
+snabb@ubuntu:~$ sudo ./snabb snsh ./first_script.lua 
 link report 5 sent on capture.output -> sprayer.rx (loss rate: 0%)) 
 snabb@ubuntu:~$ 
 ```
