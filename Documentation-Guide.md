@@ -73,7 +73,7 @@ After the introduction follows a complete description of every *external* symbol
 Paragraphs describing the symbol....
 ```
 
-Currently we use the following types: Variable, Function, Method and Key. Variable and function names are prefixed with their module name (separated from the symbol name by a `.`). Methods are prefixed with their class name (separated from the symbol name by a `:`). Functions and methods are followed by their parameter lists. E.g.:
+The `—` character is an *em dash*. Currently we use the following types: Variable, Function, Method and Key. Variable and function names are prefixed with their module name (separated from the symbol name by a `.`). Methods are prefixed with their class name (separated from the symbol name by a `:`). Functions and methods are followed by their parameter lists. E.g.:
 
 ```
 — Variable **module.some_constant**
