@@ -1,12 +1,14 @@
 # Contributing Documentation in SnabbSwitch
 
+*XXX - TODO: Document different documentation targets: Casual users, power users, contributors.*
+
 ## README.md, README.md.src and README(.inc)
 
 The SnabbSwitch documentation is organized in README's spread across the code base. If you commit changes you should look for the "nearest" README file related to the modules you changed and update these. There are three different kinds of README files:
 
 * `README.md` - A portion of the SnabbSwitch manual, embedded by GitHub too. These are often artifacts built from a `.src` file.
 * `README.md.src` - A build recipe. If available, this is the one you must edit. These are formatted in [GitHub Flavored Markdown](https://help.github.com/articles/github-flavored-markdown/).
-* `README(.inc)` - Plain text files included as the `--help` message of SnabbSwitch programs.
+* `README(.inc)` - Plain text files included as the `--help` message of SnabbSwitch programs. These should be using only the ASCII character set to ensure compatibility with older terminals.
 
 E.g. if you had changed the API of `lib.protocol.ethernet` you'd need to update the documentation in `lib/protocol/README.md.src`. It is important that you use the correct header level (e.g. `##`, `###`, ....). Which level you are at can be seen in `doc/genbook.sh` (see *Building A Standalone Documentation*).
 
@@ -117,3 +119,5 @@ I propose we markup specific *concepts* we introduce in italic font the first ti
 The parameter names used in method and function description do not need to reflect the names used in the source code. Instead use long, descriptive names made out of full words when sensible.
 
 Symbol definition are written in third person, e.g.: "Returns a number" instead of "Return a number". When describing default behavior we say "The default is..." instead of "Defaults to..." etc.
+
+When in doubt, turn to the [Lua Reference Manual](http://www.lua.org/manual/5.1/) for linguistic and stylistic reference.
