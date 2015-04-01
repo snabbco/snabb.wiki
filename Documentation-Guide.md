@@ -41,6 +41,12 @@ Normal paragraph...
 
 In order to build a complete SnabbSwitch reference manual you can use `make doc/snabbswitch.html`, `make doc/snabbswitch.epub` and `make doc/snabbswitch.pdf` to build the HTML, ePUB and PDF versions respectively. Alternatively, `make book` can be used to build all three at once. For these tasks to work you will need a local installation of [Pandoc](http://johnmacfarlane.net/pandoc/).
 
+On Ubuntu you can install everything required to produce HTML, PDF and epub versions with the following `apt-get` command:
+
+```
+sudo apt-get install pandoc pandoc-citeproc texlive-latex-recommended texlive-xetex texlive-luatex texlive-fonts-recommended texlive-latex-extra texlive-fonts-extra
+```
+
 You can change the organization and contents of the resulting file by editing `doc/genbook.sh`, which is really just a primitive shell script that concatenates the various `README.md` files we have.
 
 # Stylistic Conventions
