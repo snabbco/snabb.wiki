@@ -1,34 +1,32 @@
-# Snabbswitch Getting Started Guide 
+# Snabb Switch Getting Started Guide 
 
 ## Introduction 
-Welcome to Snabbswitch, a software switch for the NFV 
+Welcome to Snabb Switch, a software switch for the NFV 
 world! The purpose of this guide is to prepare end users in compiling 
-and running Snabbswitch for the first time. We'll delve into several 
-aspects of Snabbswitch at a high level prior to implementing a specific 
-network function using the Snabbswitch concept of an app. 
+and running Snabb Switch for the first time. We'll delve into several 
+aspects of Snabb Switch at a high level prior to implementing a specific 
+network function using the Snabb Switch concept of an app. 
 
 ## Prerequisites 
 Running the code in this guide requires a recent 
 distribution of Linux. The examples were written on a fresh install of a 
 64-bit Ubuntu 14.04 distribution on an IaaS virtual machine. There is no 
-requirement for a Snabbswitch-supported 10G NIC for these examples. 
+requirement for a hardware NIC supported by Snabb Switch for these examples. 
 
-## Downloading, Compiling, and Installing Snabbswitch 
-The following commands clone the snabbswitch repo, compile the software, and
-install the luajit and snabb binaries. Note that the output of the
-command is omitted. 
+## Downloading, Compiling, and Installing Snabb Switch 
+The following commands clone the Snabb Switch repository, compile the software, and
+install the `snabb` executable. Note that the output of the commands is omitted.
 
 ```
-sudo apt-get update 
-sudo apt-get -y install build-essential git 
-git clone --recursive https://github.com/SnabbCo/snabbswitch.git 
-cd  snabbswitch 
-make 
-sudo cp src/snabb /usr/local/bin/snabb 
+sudo apt-get update
+sudo apt-get -y install build-essential git
+git clone --recursive https://github.com/SnabbCo/snabbswitch.git
+cd snabbswitch
+make
 ```
 
-## Running Snabbswitch 
-The source tree includes Snabbswitch apps that  we'll use for the first
+## Running Snabb Switch 
+The source tree includes Snabb Switch apps that  we'll use for the first
 example. The two apps are: 
 
 1. PcapReader - This app reads packets from a pcap file. 
@@ -37,19 +35,19 @@ for a 10G NIC.
 
 These apps will be linked together in a directed graph. The output of 
 PcapReader will be sent to the input of RawSocket. Apps have ports that 
-are usually named "Rx" and "Tx" to denote the input and output 
-direction. In the upcoming example, the RawSocket app follows this 
-convention while the PcapReader app uses "output" for its egress port. 
+are usually named "Rx" and "Tx", to denote the input and output 
+directions. In the upcoming example, the RawSocket app follows this 
+convention while the PcapReader app uses the name "output" for its egress port. 
 
-Our example will create a packet replay-type functionality by reading a 
-pcap file and then "spraying" the packets out a virtual ethernet 
+Our example will implement a packet replay program that reads a 
+pcap file and then plays back the packets to a virtual ethernet 
 interface. We'll use a virtual interface as testing yields strange 
 results when the sample program runs on "real" network interfaces in 
 some IaaS environments. If you run the program in a controlled 
-environment, you should be able to use eth0 or any other network 
-interface without any problems. 
+environment, you should be able to use `eth0` or any other network 
+interface without problems.
 
-Create the veth pair using the below commands. 
+Create the `veth` pair using the following commands:
 
 ```
 sudo ip link add veth0 type veth peer name veth1 
@@ -57,44 +55,57 @@ sudo ip link set dev veth0 up
 sudo ip link set dev veth1 up 
 ```
 
-You can find first_script.lua in the src/apps/sprayer directory. The contents of first_script.lua are shown below. 
+You can find the `replay` program in the `src/program/example/replay` directory. It's contents are shown below:
 
 ```lua
+module(..., package.seeall)
+
 local app = require("core.app")
 local config = require("core.config")
 local pcap = require("apps.pcap.pcap")
-local link = require("core.link")
 local raw = require("apps.socket.raw")
+local usage = require("program.example.replay.README_inc")
 
-local c = config.new()
-config.app(c, "capture", pcap.PcapReader, "input.pcap")
-config.app(c, "sprayer", raw.RawSocket, "veth0")
+function run (parameters)
+   if not (#parameters == 2) then print(usage) main.exit(1) end
+   local pcap_file = parameters[1]
+   local interface = parameters[2]
 
-config.link(c, "capture.output -> sprayer.rx")
+   local c = config.new()
+   config.app(c, "capture", pcap.PcapReader, pcap_file)
+   config.app(c, "playback", raw.RawSocket, interface)
 
-app.configure(c)
-app.main({duration=1})
+   config.link(c, "capture.output -> playback.rx")
+
+   app.configure(c)
+   app.main({duration=1, report = {showlinks=true}})
+end
 ```
 
-The input.pcap file is included in the sprayer directory. Edit the source
-to use your own capture file.
+An `input.pcap` file is included in the `src/program/example` directory but you can just as well use any other PCAP file.
 
-Open a second terminal window and run tcpdump on veth0 (sudo tcpdump -i 
-veth0). 
-
-From the sprayer directory, execute 'sudo ./first_script.lua'. You should see
-the following output. 
+Open a second terminal window and run `tcpdump` on `veth0`:
 
 ```
-snabb@ubuntu:~$ sudo ./snabb snsh ./first_script.lua 
-link report 5 sent on capture.output -> sprayer.rx (loss rate: 0%)) 
-snabb@ubuntu:~$ 
+sudo tcpdump -i veth0
 ```
 
-In your other window, traceroute will capture the outbound packets on veth0. 
+From Snabb Switch directory, run the following invocation of our example program:
 
 ```
-root@ubuntu:~# tcpdump -i veth0
+sudo src/snabb example replay src/program/example/input.pcap veth0
+```
+
+You should see the following output:
+
+```
+link report:
+                   5 sent on capture.output -> playback.rx (loss rate: 0%)
+```
+
+In your other window, `tcpdump` will capture the outbound packets on `veth0`:
+
+```
 tcpdump: WARNING: veth0: no IPv4 address assigned
 tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
 listening on veth0, link-type EN10MB (Ethernet), capture size 65535 bytes
@@ -107,11 +118,9 @@ listening on veth0, link-type EN10MB (Ethernet), capture size 65535 bytes
 5 packets captured
 5 packets received by filter
 0 packets dropped by kernel
-root@ubuntu:~#
 ```
 
-Congratulations! You have successfully run your first configuration 
-script. 
+Congratulations! You have successfully run your first Snabb Switch program.
 
 The script configures the directed graph using applications included in 
 the apps directory of the repository. We can build upon this example by 
@@ -122,19 +131,17 @@ writing custom forwarding logic.
 Our forwarding logic for the app will be simple (and silly): the app 
 will send every other packet on its output port. The odd numbered 
 packets will be silently discarded. While this is not useful, the 
-purpose is to show the components of snabb app. 
+purpose is to show the anatomy of a Snabb Switch *app*. 
 
-Snabb apps are required to implement one method: new. The 'new' method 
-returns an instance of your app. An optional method we'll use is 'push', 
+Snabb apps are required to implement one method: new. The `new` method 
+returns an instance of your app. An optional method we'll use is `push`, 
 which moves packets from the input to output ports. 
 
-Let's examine the app in the file src/apps/sprayer/sprayer.lua.
+Let's examine the exaple app defined in `src/program/example/spray/sprayer.lua`.
 
 ```lua
 module(..., package.seeall)
 
-local app = require("core.app")
-local config = require("core.config")
 local pcap = require("apps.pcap.pcap")
 local link = require("core.link")
 local packet = require("core.packet")
@@ -162,58 +169,56 @@ function Sprayer:process_packet(i, o)
    -- drop every other packet
    if self.packet_counter % 2 == 0 then
       link.transmit(o, p)
+   else
+      packet.free(p)
    end
 end
 ```
 
-We'll use test_sprayer.lua--also in the sprayer directory--as the configuration
-script for the sprayer app. 
+We'll use the `spray` program defined in src/program/example/spray/spray.lua` to run our example app:
 
-```lua 
+```lua
+module(..., package.seeall)
+
 local app = require("core.app")
 local config = require("core.config")
 local pcap = require("apps.pcap.pcap")
-local link = require("core.link")
-local packet = require("core.packet")
-local sprayer = require("apps.sprayer.sprayer")
+local sprayer = require("program.example.spray.sprayer")
+local usage = require("program.example.spray.README_inc")
 
-local c = config.new()
-config.app(c, "capture", pcap.PcapReader, "apps/sprayer/input.pcap")
-config.app(c, "spray_app", sprayer.Sprayer)
-config.app(c, "output_file", pcap.PcapWriter, "/tmp/output.pcap")
+function run (parameters)
+   if not (#parameters == 2) then print(usage) main.exit(1) end
+   local input = parameters[1]
+   local output = parameters[2]
 
-config.link(c, "capture.output -> spray_app.input")
-config.link(c, "spray_app.output -> output_file.input")
+   local c = config.new()
+   config.app(c, "capture", pcap.PcapReader, input)
+   config.app(c, "spray_app", sprayer.Sprayer)
+   config.app(c, "output_file", pcap.PcapWriter, output)
 
-app.configure(c)
-app.main({duration=1})
+   config.link(c, "capture.output -> spray_app.input")
+   config.link(c, "spray_app.output -> output_file.input")
+
+   app.configure(c)
+   app.main({duration=1, report = {showlinks=true}})
+end
 ```
 
-The snabb firmware must be rebuilt any time you make changes to apps.
-Referencing the binary in snabbswitch/src in the configuration script 
-allows you to do a quick 'make && sudo ./test_sprayer.lua' from the src directory.
-
-Here is the expected output if you use the provided input.pcap file. 
+The `snabb` executable must be rebuilt any time you make changes to apps and/or programs. Here is the expected output if you use the provided `input.pcap` file to run the `spray` program:
 
 ```
-snabb@ubuntu:~/snabbswitch/src$ make && sudo ./snabb snsh ./test_sprayer.lua
-LUA       obj/apps/sprayer/sprayer_lua.o
-LUA       obj/test_sprayer_lua.o
-LINK      snabb
-Firmware: 908K snabb
-link report
-5       sent on capture.output -> spray_app.input       (loss rate: 0%)
-2       sent on spray_app.output -> output_file.input   (loss rate: 0%)
-snabb@ubuntu:~/snabbswitch/src$
+src/snabb example spray src/program/example/input.pcap /tmp/out.cap
+
+link report:
+                   5 sent on capture.output -> spray_app.input (loss rate: 0%)
+                   2 sent on spray_app.output -> output_file.input (loss rate: 0%)
 ```
 
-The app sent packets packets #2 and 4. Packets #1, 3, and 5 are discarded.
-
-That wraps up our first app. Not too painful, right?
+The app sent packets number 2 and 4. Packets number 1, 3, and 5 are discarded.
 
 ## Next Steps
 
-Here are some suggested steps to continue learning about snabbswitch.
+Here are some suggested steps to continue learning about Snabb Switch.
 
 1. Read the pages in the wiki. 
 2. Read the source documentation. Start with the 
