@@ -7,7 +7,7 @@ and running Snabbswitch for the first time. We'll delve into several
 aspects of Snabbswitch at a high level prior to implementing a specific 
 network function using the Snabbswitch concept of an app. 
 
-## Prequisites 
+## Prerequisites 
 Running the code in this guide requires a recent 
 distribution of Linux. The examples were written on a fresh install of a 
 64-bit Ubuntu 14.04 distribution on an IaaS virtual machine. There is no 
@@ -114,7 +114,7 @@ Congratulations! You have successfully run your first configuration
 script. 
 
 The script configures the directed graph using applications included in 
-the apps directory of the repo. We can build upon this example by 
+the apps directory of the repository. We can build upon this example by 
 writing custom forwarding logic. 
 
 ## Your First Snabb App 
