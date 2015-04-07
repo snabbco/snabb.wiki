@@ -55,7 +55,7 @@ sudo ip link set dev veth0 up
 sudo ip link set dev veth1 up 
 ```
 
-You can find the `replay` program in the `src/program/example/replay` directory. It's contents are shown below:
+You can find the `replay` program in the `src/program/example/replay` directory. Its contents are shown below:
 
 ```lua
 module(..., package.seeall)
@@ -214,7 +214,7 @@ link report:
                    2 sent on spray_app.output -> output_file.input (loss rate: 0%)
 ```
 
-The app sent packets number 2 and 4. Packets number 1, 3, and 5 are discarded.
+The app sent packets numbered 2 and 4. Packets numbered 1, 3, and 5 are discarded.
 
 ## Next Steps
 
