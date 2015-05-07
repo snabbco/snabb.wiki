@@ -10,7 +10,7 @@ The SnabbSwitch documentation is organized in README's spread across the code ba
 * `README.md.src` — A build recipe. If available, this is the one you must edit. These are formatted in [GitHub Flavored Markdown](https://help.github.com/articles/github-flavored-markdown/).
 * `README(.inc)` — Plain text files included as the `--help` message of SnabbSwitch programs. These should be using only the ASCII character set to ensure compatibility with older terminals.
 
-E.g. if you had changed the API of `lib.protocol.ethernet` you'd need to update the documentation in `lib/protocol/README.md.src`. It is important that you use the correct header level (e.g. `##`, `###`, ....). Which level you are at can be seen in `doc/genbook.sh` (see *Building A Standalone Documentation*).
+E.g. if you had changed the API of `lib.protocol.ethernet` you'd need to update the documentation in `lib/protocol/README.md.src`. It is important that you use the correct header level (e.g. `##`, `###`, ...). Which level you are at can be seen in `doc/genbook.sh` (see *Building A Standalone Documentation*).
 
 ### Building README.md Files
 
@@ -78,7 +78,7 @@ After the introduction follows a complete description of every *external* symbol
 ```
 — <Type> **<qualified.name>** <type-specific>
 
-Paragraphs describing the symbol....
+Paragraphs describing the symbol...
 ```
 
 The `—` character is an *em dash*. Currently we use the following types: Variable, Function, Method and Key. Variable and function names are prefixed with their module name (separated from the symbol name by a `.`). Methods are prefixed with their class name (separated from the symbol name by a `:`). Functions and methods are followed by their parameter lists. E.g.:
