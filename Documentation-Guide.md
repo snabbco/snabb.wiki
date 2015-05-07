@@ -6,9 +6,9 @@
 
 The SnabbSwitch documentation is organized in README's spread across the code base. If you commit changes you should look for the "nearest" README file related to the modules you changed and update these. There are three different kinds of README files:
 
-* `README.md` - A portion of the SnabbSwitch manual, embedded by GitHub too. These are often artifacts built from a `.src` file.
-* `README.md.src` - A build recipe. If available, this is the one you must edit. These are formatted in [GitHub Flavored Markdown](https://help.github.com/articles/github-flavored-markdown/).
-* `README(.inc)` - Plain text files included as the `--help` message of SnabbSwitch programs. These should be using only the ASCII character set to ensure compatibility with older terminals.
+* `README.md` — A portion of the SnabbSwitch manual, embedded by GitHub too. These are often artifacts built from a `.src` file.
+* `README.md.src` — A build recipe. If available, this is the one you must edit. These are formatted in [GitHub Flavored Markdown](https://help.github.com/articles/github-flavored-markdown/).
+* `README(.inc)` — Plain text files included as the `--help` message of SnabbSwitch programs. These should be using only the ASCII character set to ensure compatibility with older terminals.
 
 E.g. if you had changed the API of `lib.protocol.ethernet` you'd need to update the documentation in `lib/protocol/README.md.src`. It is important that you use the correct header level (e.g. `##`, `###`, ....). Which level you are at can be seen in `doc/genbook.sh` (see *Building A Standalone Documentation*).
 
