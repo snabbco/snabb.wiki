@@ -34,4 +34,4 @@ The NICs are dual port cards and the ports of each card are cabled together. So 
 
 ## Thanks
 
-We are grateful to [Silicom](http://www.silicom-usa.com/) for their sponsorship in the form of discounted network cards for `chur`. Thanks gang!
+We are grateful to [Silicom](http://www.silicom-usa.com/) for their sponsorship in the form of discounted network cards for `chur` and to [Netgate](http://www.netgate.com/) for giving us `jura`. Thanks gang!
