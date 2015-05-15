@@ -12,13 +12,15 @@ Want to be a known developer? Sure! Just edit [authorized_keys](https://github.c
 
 Name | Purpose | SSH | Xeon model | NICs
 ---- | ------- | -------- | -------- | ------ | ----
-chur | For everybody | lab1.snabb.co port 2020| 2x E5 2650 | 20 x 10G (Intel 82599)
+chur | For everybody | lab1.snabb.co port 2020| 2x E5 2650 | 12 x 10G (Intel 82599)
+jura | For everybody | lab1.snabb.co port 2040 | Atom C2558 | 6 x 1G (Intel I211/I354) not cabled
 davos | Continuous Integration tests & driver development | lab1.snabb.co port 2000 | 2x E5 2603 | Diverse 10G/40G: Intel, SolarFlare, Mellanox, Chelsio, Broadcom. Installed upon request.
 grindelwald | Snabb NFV testing | lab1.snabb.co port 2010 | 2x E5 2697v2 | 12 x 10G (Intel 82599)
+interlaken | Haswell/AVX2 testing | lab1.snabb.co port 2030 | 2x E5 2620v3 | 12 x 10G (Intel 82599)
 
 ## Get started
 
-You are welcome to play, test, and develop on `chur.snabb.co`. Once your SSH key is authorized (above) you can create a private account like this:
+You are welcome to play, test, and develop on `chur.snabb.co` (and `jura.snabb.co`). Once your SSH key is authorized (above) you can create a private account like this:
 
     ssh -p 2020 root@lab1.snabb.co  # Login to chur
     useradd -G sudo -m myusername   # Create account
