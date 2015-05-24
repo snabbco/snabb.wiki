@@ -1,1 +1,0 @@
-Moved to the [Snabb NFV wiki](https://github.com/SnabbCo/snabb-nfv/wiki/Architecture).
