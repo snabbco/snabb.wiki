@@ -25,7 +25,7 @@ Intel:
 - FM10K (100G/...): not open yet, datasheet [anticipated]() with general release of hardware.
 
 Mellanox:
-- ConnectX-4 (10G/40G/100G/...): [Programmer's Reference Manual being opened by Mellanox](https://groups.google.com/d/msg/snabb-devel/WcDHkVzFPCs/63k_jihZCwAJ) as of December 2015, documentation release date not announced yet.
+- ConnectX-4 (10G/40G/100G/...): [being opened by Mellanox](https://groups.google.com/d/msg/snabb-devel/WcDHkVzFPCs/63k_jihZCwAJ) as of December 2015, Programmer's Reference Manual release date not announced yet.
 
 Broadcom:
 - No known open cards yet.
