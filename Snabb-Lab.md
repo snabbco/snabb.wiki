@@ -12,8 +12,10 @@ Want to be a known developer? Sure! Just edit the [chur NixOS configuration](htt
 
 Name | Purpose | SSH | Xeon model | NICs
 ---- | ------- | -------- | -------- | ------ | ----
-chur | For everybody | lab1.snabb.co port 2020| 2x E5 2650 | 12 x 10G (Intel 82599)
-jura | For everybody | lab1.snabb.co port 2040 | Atom C2558 | 6 x 1G (Intel I211/I354) not cabled
+lugano-1 | General use | lugano-1.snabb.co | E3 1650v3 | 2 x 10G (82599), 4 x 10G (X710), 2 x 40G (XL710)
+lugano-2 | General use | lugano-1.snabb.co | E3 1650v3 | 2 x 10G (82599), 4 x 10G (X710), 2 x 40G (XL710)
+lugano-3 | General use | lugano-1.snabb.co | E3 1650v3 | 2 x 10G (82599), 2 x 100G (ConnectX-4)
+lugano-4 | General use | lugano-1.snabb.co | E3 1650v3 | 2 x 10G (82599), 2 x 100G (ConnectX-4)
 davos | Continuous Integration tests & driver development | lab1.snabb.co port 2000 | 2x E5 2603 | Diverse 10G/40G: Intel, SolarFlare, Mellanox, Chelsio, Broadcom. Installed upon request.
 grindelwald | Snabb NFV testing | lab1.snabb.co port 2010 | 2x E5 2697v2 | 12 x 10G (Intel 82599)
 interlaken | Haswell/AVX2 testing | lab1.snabb.co port 2030 | 2x E5 2620v3 | 12 x 10G (Intel 82599)
@@ -22,7 +24,7 @@ interlaken | Haswell/AVX2 testing | lab1.snabb.co port 2030 | 2x E5 2620v3 | 12 
 
 You are welcome to play, test, and develop on `chur.snabb.co` (and `jura.snabb.co`). Once your SSH key is authorized (above) you can create a private account like this:
 
-    ssh -p 2020 root@lab1.snabb.co  # Login to chur
+    ssh lugano-1.snabb.co           # Login to one of the generic Lugano servers
     useradd -G sudo -m myusername   # Create account
     su - myusername                 # and now you are in business
 
