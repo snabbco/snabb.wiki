@@ -1,11 +1,11 @@
 Servers devoted to the Snabb Switch project and usable by all known developers.
 
-Want to be a known developer? Sure! Just edit the [chur NixOS configuration](https://github.com/SnabbCo/snabblab-nixos/blob/master/chur-configuration.nix) with your user and send a pull request. No fuss.
+Want to be a known developer? Sure! Just edit the [user account list](https://github.com/SnabbCo/snabblab-nixos/blob/master/chur-configuration.nix) with your user and send a pull request. No fuss.
 
 ## Guidelines
 
 - Feel at home. These servers are here for you to play with and enjoy.
-- Check with the mailing list before making global changes. (Not everybody wants your ultimate zsh config!)
+- Tell `luke@snabb.co` your email address(es) to get an invitation to the [Lab Slack](http://snabb.slack.com/).
 - Don't keep precious data on the servers. We might want to reinstall them at short notice.
 
 ## Servers
@@ -22,17 +22,13 @@ interlaken | Haswell/AVX2 testing | lab1.snabb.co port 2030 | 2x E5 2620v3 | 12 
 
 ## Get started
 
-You are welcome to play, test, and develop on `chur.snabb.co` (and `jura.snabb.co`). Once your SSH key is authorized (above) you can create a private account like this:
+You are welcome to play, test, and develop on the `lugano-1` .. `lugano-4` servers. Once your account is added you can connect like this:
 
-    ssh lugano-1.snabb.co           # Login to one of the generic Lugano servers
-    useradd -G sudo -m myusername   # Create account
-    su - myusername                 # and now you are in business
+    ssh user@lugano-1.snabb.co
 
-See all available ports with `lspci | grep 10-Gigabit`.
+and check the PCI devices and their addresses with `lspci§.
 
-The NICs are dual port cards and the ports of each card are cabled together. So PCI address 0000:xx:00.{0,1} are connected to each other.
-
-(The NICs also have a hardware loop back mode that ca be handy for testing "real" traffic even with only one port and unknown cabling.)
+Certain cards (82599 and ConnectX-4) are cabled to themselves. That is, dual-port cards have their ports connected to each other. Certain other cards (X710/XL710) are currently not cabled. If you have special cabling needs then please open an issue on the [snabblab-nixos](https://github.com/snabblab/snabblab-nixos).
 
 ## Thanks
 
