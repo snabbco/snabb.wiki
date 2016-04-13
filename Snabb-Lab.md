@@ -5,6 +5,7 @@ Want to be a known developer? Sure! Just edit the [user account list](https://gi
 ## Guidelines
 
 - Feel at home. These servers are here for you to play with and enjoy.
+- Please run Snabb processes like this: `sudo lock ./snabb ...`. The `lock` command will automatically wait if somebody else is running a Snabb process on the same machine and that helps us avoid conflicts for access to hardware resources.
 - Tell `luke@snabb.co` your email address(es) to get an invitation to the [Lab Slack](http://snabb.slack.com/).
 - Don't keep precious data on the servers. We might want to reinstall them at short notice.
 
