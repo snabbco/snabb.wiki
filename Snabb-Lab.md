@@ -1,6 +1,6 @@
 Servers devoted to the Snabb Switch project and usable by all known developers.
 
-Want to be a known developer? Sure! Just edit the [user account list](https://github.com/SnabbCo/snabblab-nixos/blob/master/chur-configuration.nix) with your user and send a pull request. No fuss.
+Want to be a known developer? Sure! Just edit the [user account list](https://github.com/snabblab/snabblab-nixos/blob/master/modules/users.nix) with your user and send a pull request. No fuss.
 
 ## Guidelines
 
